@@ -426,9 +426,9 @@ $('input').value=search;$('input').oninput=e=>{search=e.target.value;results()};
 }
 function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ı','i').trim()}
 function results(){
-$('#results').innerHTML=all.map((x,i)=>match(x.i)&&(!cueLang||x.links.some(([l])=>l===cueLang))&&norm(x.ru+' '+x.tr+' '+groups[x.i].title+' '+x.picture+' '+x.links.map(a=>a[1]).join(' ')).includes(norm(search))?`<div class="tile"><button class="word" onclick="show(${i})">${picture(x)}<span>${memoryEmoji(x.tr)} ${x.tr}<small>${x.ru}</small>${foodNote(x)}</span></button>${sound(x)}</div>`:'').join('')||'Попробуйте другое слово.'
+$('#results').innerHTML=all.map((x,i)=>match(x.i)&&(!cueLang||x.links.some(([l])=>l===cueLang))&&norm(x.ru+' '+x.tr+' '+groups[x.i].title+' '+x.picture+' '+x.links.map(a=>a[1]).join(' ')).includes(norm(search))?`<div class="tile"><button class="word" onclick="show(${i})">${picture(x)}<span>${x.tr}<small>${x.ru}</small>${foodNote(x)}</span></button>${sound(x)}</div>`:'').join('')||'Попробуйте другое слово.'
 }
-function show(i){let x=all[i];document.body.append($('#toast'));modal.innerHTML=`<div class="line">${sound(x)}${rateButton()}<button onclick="modal.close()">Закрыть</button></div><h1>${memoryEmoji(x.tr)} ${x.tr}</h1><p>${x.ru}</p>${foodNote(x)}<div class="note">${cue(x,true)}</div>${grammar(x.tr)}<p class="muted" style="margin-top:16px" id="voiceName"></p>`;modal.showModal();modal.append($('#toast'));voiceLabel()}
+function show(i){let x=all[i];document.body.append($('#toast'));modal.innerHTML=`<div class="line">${sound(x)}${rateButton()}<button onclick="modal.close()">Закрыть</button></div><h1>${x.tr}</h1><p>${x.ru}</p>${foodNote(x)}<div class="note">${cue(x,true)}</div>${grammar(x.tr)}<p class="muted" style="margin-top:16px" id="voiceName"></p>`;modal.showModal();modal.append($('#toast'));voiceLabel()}
 const scenes=[
 [1,'В пекарне','PEYNİRLİ PİDE','Какую начинку вы получите?','Сыр','Фарш','Картофель','Peynir — сыр. Суффикс -li означает «с». Для сравнения, kıymalı — с фаршем.'],
 [1,'В кофейне','SADE TÜRK KAHVESİ','Что принесут к столику?','Кофе без сахара','Сладкий кофе','Кофе с молоком','Sade — без добавок. Если нужен сладкий кофе, попросите şekerli.'],

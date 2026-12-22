@@ -490,7 +490,7 @@ let art={stop:'<path fill="#c4212d" stroke="white" stroke-width="3" d="M30 2H70L
 return '<svg aria-hidden="true" class="roadpic" viewBox="0 0 100 100" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">'+art+'</svg>'
 }
 function travelEmoji(value){
-let t=String(value||'').toLocaleLowerCase('tr').replace(/ı/g,'i')
+let t=String(value||'').toLocaleLowerCase('tr').replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
 let rules=[
 [/ucretsiz|bedava/,'🆓'],[/ucretli|ucret/,'💳'],[/otopark|park yeri/,'🅿️'],[/lpg|gaz istasyonu/,'⛽'],[/benzin|motorin|yakıt|yakit/,'⛽'],[/muze|müze/,'🏛️'],[/tuvalet|wc/,'🚻'],[/kapali|kapalı/,'🔒'],[/acik|açık/,'🟢'],[/cikis|çıkış/,'🚪'],[/giris|giriş/,'🚪'],[/tehlike|dikkat/,'⚠️'],[/zincir/,'❄️'],[/yol ver/,'🔻'],[/dur\b/,'🛑'],[/mercimek|ezogelin/,'🥣🫘'],[/corba|çorba/,'🥣'],[/kuru fasulye|fasulye/,'🫘'],[/nohut/,'🫘'],[/cacik|cacık/,'🥛🥒'],[/yogurt|yoğurt/,'🥛'],[/kofte|köfte|manti|mantı/,'🥩'],[/tavuk/,'🐔'],[/balik|balık/,'🐟'],[/pilav|bulgur/,'🍚'],[/salata/,'🥗'],[/patlican|patlıcan/,'🍆'],[/patates/,'🥔'],[/peynir/,'🧀'],[/yumurta/,'🥚'],[/ekmek|pide/,'🍞'],[/cay|çay/,'🍵'],[/kahve/,'☕'],[/su\b/,'💧'],[/sut|süt/,'🥛'],[/etli|\bet\b|kuzu/,'🥩'],[/tatli|tatlı/,'🍮'],[/yemek|lokanta|restoran/,'🍽️']]
 let out=[]

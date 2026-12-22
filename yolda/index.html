@@ -6,6 +6,7 @@
 .filters{display:flex;gap:8px;margin:14px 0 4px}.filters button{border:1px solid #c7d7d2;border-radius:24px;padding:0 18px;font-size:15px}.filters [aria-pressed=true]{background:#006f60;color:white}.note{background:#edf6ed;padding:14px;border-radius:12px;margin-top:14px}.scene{background:#163f40;color:white;display:flex;align-items:center;text-align:left;justify-content:space-between;width:100%;border-radius:16px;padding:16px;margin:16px 0 6px;gap:12px}.scene small{display:block;color:#c4e6e0;font-weight:450}.scene b{color:#ffe2ae}.sign{background:#154f72;padding:14px;border-radius:8px;color:white;font-size:22px;font-weight:750;letter-spacing:1px;text-align:center;margin:14px 0;border:3px solid white;outline:2px solid #154f72}.menu{background:#fcf1d8;color:#68391d;outline-color:#bd9558;font-family:Georgia,serif}.sceneBox{max-width:540px;margin:auto}.sceneBox h2{font-size:21px}.sceneBox p{margin:12px 0}.sceneBox .choice{font-size:16px}.sceneBox .primary{margin-top:16px}
 @media(max-width:760px){.feedback{font-size:15px}.filters button{flex:1;padding:0 10px}.context h2{font-size:16px}.context button{flex:none;font-size:14px}}
 .word,.cue{display:flex;align-items:center;gap:11px}.picture{font-size:24px;line-height:1.3;flex:none;max-width:3em}.cue{align-items:flex-start;margin-top:5px;line-height:1.4;font-size:16px}.cue strong{display:block;font-size:14px;color:#007064}.explain+.explain,.extra{margin-top:9px}.extra{border-top:1px solid #c8ddd6;padding-top:9px}.word{min-width:0}.word>span:last-child{min-width:0}.feedback .picture{font-size:21px}select{width:100%;background:white;color:inherit;border:2px solid #dbe4de;border-radius:14px;padding:11px;font:inherit;margin-top:12px}select+input{margin-top:9px}dialog{max-height:88svh;overflow:auto}.feedback .cue{font-size:15px}.note .cue{margin:0}.note{overflow-wrap:anywhere}@media(max-width:400px){dialog{padding:16px}.note{padding:11px}.picture{font-size:21px}.word{font-size:16px}}
+.quick{max-width:580px;margin:auto}.quicktabs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0 6px}.quicktabs button{background:white;border:1px solid #ceddd6;border-radius:14px;padding:10px 4px}.quicktabs button[aria-pressed=true]{background:#d8f2e9;border:2px solid #087967;color:#005747}.qrow{border-bottom:1px solid #d3dfd8;padding:10px 0}.qrow small{display:block;font-size:15px;font-weight:450}.qrow button[aria-expanded]:after{content:'＋';margin-left:auto;color:#00796b}.qrow button[aria-expanded=true]:after{content:'−'}.quick #num{margin:6px 0;font-size:20px}.quick .note{margin-top:9px}.quick .note h2{margin-top:6px}.quick h2{font-size:21px}.quick h1{font-size:24px}.quick .line>button.green{flex:none}.quick .note .audio{background:white}.quick .note .line button{font-size:15px}@media(max-width:410px){.quicktabs button{font-size:14px}.quick h1{font-size:21px}.quick .note{padding:10px}.quick .line>button.green{font-size:14px}}
 </style>
 <header><b class="logo"></b><nav></nav><span class="score"></span></header><main></main><dialog></dialog><div hidden id="toast" role="status"></div>
 <script>
@@ -278,14 +279,14 @@ q.x=x;q.rev=q.pos%2===1||x.i===21;q.opts=shuffle([x,...shuffle(groups[x.i].items
 }
 function view(i){
 tab=i
-$('nav').innerHTML=['Урок','Темы','Разговорник'].map((s,j)=>`<button class="${j===i?'on':''}" onclick="view(${j})">${icon(j)}${s}</button>`).join('')
+$('nav').innerHTML=['Практика','Темы','Разговорник'].map((s,j)=>`<button class="${j===i?'on':''}" onclick="${j?'view('+j+')':'fastHome()'}">${icon(j)}${s}</button>`).join('')
 ;[lesson,topics,book][i]();scrollTo(0,0)
 }
 function sound(x){return `<button class="audio" aria-label="Прослушать по-турецки" onclick="speak(${all.indexOf(x)})">${icon(4)}</button>`}
 function turkishVoice(){return window.speechSynthesis?.getVoices().find(v=>/^tr(-|_|$)/i.test(v.lang))}
-function speak(i,slow=false){
+function speak(i,slow=false,phrase){
 function fail(){let el=$('#toast');el.hidden=false;el.textContent='Не удалось воспроизвести. Проверьте турецкий голос в настройках устройства.';clearTimeout(timer);timer=setTimeout(()=>el.hidden=true,4000)}
-try{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(all[i].tr);u.lang='tr-TR';u.rate=slow ? .62 : .84;let v=turkishVoice();if(v)u.voice=v;u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))fail()};speechSynthesis.speak(u)}catch{fail()}
+try{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(phrase??all[i].tr);u.lang='tr-TR';u.rate=slow ? .62 : .84;let v=turkishVoice();if(v)u.voice=v;u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))fail()};speechSynthesis.speak(u)}catch{fail()}
 }
 const tips={'Tuvalet':'Tuvalet напоминает «туалет». Nerede значит «где».','Gece':'Gece — ночь. Представьте ночь, когда гаснут все гаджеты.','Sis':'В тумане всё СИЗое. Sis — туман.','Yol':'ЁЛки вдоль дороги. Yol — дорога.','Çay':'Ç читается как «ч». Çay — чай.','İki':'İki — два. Две чашки чая — iki çay.','Kar':'КАРкает ворона на снегу. Kar — снег.','Bir':'Bir — один. На одну порцию одна БИРка.','Kartla':'Kart — карта. Окончание -la подсказывает, чем платите.','Sağa':'Sağ — правая сторона. Sağa — направо.','Sola':'Sol — левая сторона. Sola — налево.','Depoyu':'Depo — бак. Представьте заправку рядом с депо.','Motorin':'Motorin — дизельное топливо. Benzin — бензин.','Elli':'Elli — пятьдесят. Представьте Элли с купюрой в 50 лир.','Boş':'Boş — пустой, свободный. Oda — комната.','Yüz':'Yüz — сто. İki yüz — две сотни.','Su':'Su — вода. Представьте, что от жары во рту СУхо.'}
 function tip(x){return x.note||Object.entries(tips).find(([w])=>x.tr.toLocaleLowerCase('tr').split(/[^a-zçğıöşü]+/).includes(w.toLocaleLowerCase('tr')))?.[1]}
@@ -373,9 +374,111 @@ let el=$('#voiceName')
 if(el)el.textContent='Голос · '+(turkishVoice()?.name||'по выбору браузера (tr-TR)')
 }
 if(typeof window!=='undefined')window.speechSynthesis?.addEventListener?.('voiceschanged',voiceLabel)
+const fastNames=['🍽️ В кафе','⛽ На АЗС','🔢 Числа','💬 На каждый день']
+const fastIDs=['cafe','fuel','numbers','everyday']
+const lines=`Kaç kişisiniz?|Сколько вас человек?|Üç kişiyiz.|Нас трое.
+Ne alırsınız?|Что будете?|İki çorba, lütfen.|Два супа, пожалуйста.
+Burada mı, paket mi?|Здесь или с собой?|Burada, lütfen.|Здесь, пожалуйста.
+Acılı mı, acısız mı?|Острое или неострое?|Acısız olsun.|Неострое, пожалуйста.
+Soğan olsun mu?|Лук добавить?|Soğansız olsun.|Без лука, пожалуйста.
+Ne içersiniz?|Что будете пить?|İki çay, bir su.|Два чая и одну воду.
+Başka bir şey?|Что-нибудь ещё?|Hayır, teşekkürler.|Нет, спасибо.
+Kalmadı.|Закончилось.|Peki, ne var?|А что есть?
+Tam mı, yarım mı?|Целая порция или половина?|Yarım, lütfen.|Половину, пожалуйста.
+Ekmek ister misiniz?|Хотите хлеба?|Evet, lütfen.|Да, пожалуйста.
+Çay ister misiniz?|Хотите чаю?|Olur, teşekkürler.|Давайте, спасибо.
+Hesap birlikte mi?|Счёт общий?|Evet, birlikte.|Да, вместе.
+
+Benzin mi, motorin mi?|Бензин или дизель?|Benzin, lütfen.|Бензин, пожалуйста.
+Ne kadarlık?|На какую сумму?|Bin liralık, lütfen.|На 1000 лир, пожалуйста.
+Depoyu dolduralım mı?|Залить полный бак?|Evet, doldurun lütfen.|Да, полный, пожалуйста.
+Plaka nedir?|Какой номер машины?|İşte burada.|Вот он.
+Kaç numara?|Какой номер колонки?|Üç numara.|Третья.
+Nakit mi, kart mı?|Наличными или картой?|Kartla, lütfen.|Картой, пожалуйста.
+Ödeme içeride.|Оплата внутри.|Kasa nerede?|Где касса?
+Fiş ister misiniz?|Чек нужен?|Evet, lütfen.|Да, пожалуйста.
+Biraz ileri alın.|Подайте чуть вперёд.|Tamam.|Хорошо.
+Biraz geri gelin.|Сдайте чуть назад.|Böyle iyi mi?|Так нормально?
+Kaç litre?|Сколько литров?|Yirmi litre, lütfen.|20 литров, пожалуйста.
+Yakıt kapağını açar mısınız?|Откроете лючок бака?|Bir saniye.|Одну секунду.
+
+Evet.|Да.
+Hayır.|Нет.
+Tamam.|Хорошо, договорились.
+Olur.|Можно, давайте.
+Olmaz.|Так нельзя, не получится.
+Var.|Есть.
+Yok.|Нет, отсутствует.
+Açık.|Открыто.
+Kapalı.|Закрыто.
+Sağda.|Справа.
+Solda.|Слева.
+İleride.|Чуть дальше, впереди.
+Şurada.|Вон там.
+Ücretsiz.|Бесплатно.
+Ücretli.|Платно.
+Bir dakika.|Одну минуту.
+Buyurun.|Прошу вас, пожалуйста.
+Kolay gelsin!|Удачной работы!
+Afiyet olsun!|Приятного аппетита!
+Geçmiş olsun!|Поправляйтесь! / Сочувствую!`.split('\n\n').map(s=>s.split('\n').map(row=>{const [tr,ru,reply,meaning]=row.split('|');return {tr,ru,reply,meaning}}))
+const digits='sıfır bir iki üç dört beş altı yedi sekiz dokuz'.split(' '), tens=' on yirmi otuz kırk elli altmış yetmiş seksen doksan'.split(' ')
+function sayNum(n){
+ if(n<10)return digits[n]
+ for(let [v,unit] of [[1000,'bin'],[100,'yüz']])if(n>=v)return (n>=2*v?sayNum(Math.floor(n/v))+' ':'')+unit+(n%v?' '+sayNum(n%v):'')
+ return tens[Math.floor(n/10)]+(n%10?' '+digits[n%10]:'')
+}
+const nums=[0,1,2,3,4,5,6,7,8,9,10,11,12,15,20,25,30,40,50,60,70,80,90,95,100,150,200,250,500,1000,1500,2000]
+lines.splice(2,0,nums.map(n=>({tr:sayNum(n),ru:String(n)})))
+let fast=0,round
+function playText(t,slow=false){speak(-1,slow,t)}
+function fastHome(i=fast){
+fast=i;round=null;tab=0
+$('nav').innerHTML=['Практика','Темы','Разговорник'].map((s,j)=>`<button class="${j===0?'on':''}" onclick="${j?'view('+j+')':'fastHome()'}">${icon(j)}${s}</button>`).join('')
+main.innerHTML=`<div class="quick"><div class="line"><h1>Турецкий в дороге</h1><button class="green" onclick="view(0)">К уроку</button></div>
+<div class="quicktabs">${fastNames.map((s,k)=>`<button aria-pressed="${i===k}" onclick="fastHome(${k})">${s}</button>`).join('')}</div>
+<button class="primary" onclick="beginFast()">${icon(4)} На слух · 5 вопросов</button>
+${i===2?`<h2>Сколько это?</h2><label for="num">Введите число от 0 до 9999</label><div class="line"><input type="text" inputmode="numeric" id="num" maxlength="4" value="250" oninput="numChange()"><button class="audio" aria-label="Послушать число" onclick="numChange(true)">${icon(4)}</button></div><p id="spelled" class="green">iki yüz elli</p>`:''}
+<h2>${['Что спросит официант','Что скажут на заправке','Числа под рукой','Короткие фразы'][i]}</h2>
+<p class="muted">${i<2?'Нажмите на вопрос, чтобы увидеть и послушать пример ответа.':'Нажмите на строку для озвучки.'}</p>
+${lines[i].map((x,j)=>`<div class="qrow"><div class="line"><button class="word" onclick="${x.reply?'toggleReply('+j+',this)':'playText(lines[fast]['+j+'].tr)'}" ${x.reply?'aria-expanded="false"':''}><span>${x.tr}<small>${x.ru}</small></span></button><button class="audio" aria-label="Слушать фразу" onclick="playText(lines[fast][${j}].tr)">${icon(4)}</button></div>${x.reply?`<div id="r${j}" hidden>${replyBlock(x,j)}</div>`:''}</div>`).join('')}</div>`
+scrollTo(0,0)
+}
+function toggleReply(j,b){let el=$('#r'+j);el.hidden=!el.hidden;b.setAttribute('aria-expanded',String(!el.hidden))}
+function replyBlock(x,j){return `<div class="note line"><div><small>Пример ответа</small><br><b>${x.reply}</b><br>${x.meaning}</div><button class="audio" aria-label="Слушать ответ" onclick="playText(lines[fast][${j}].reply)">${icon(4)}</button></div>${fast===1&&j===0?'<button class="green" onclick="playText(&quot;Motorin, lütfen.&quot;)">🔊 Motorin, lütfen. · Дизель, пожалуйста.</button>':''}`}
+function numChange(play=false){let s=$('#num').value,valid=/^\d{1,4}$/.test(s);$('#spelled').textContent=valid?sayNum(Number(s)):'Введите от одной до четырёх цифр';if(play&&valid)playText(sayNum(Number(s)))}
+function numberQuestions(){
+return [[1,2,3,4,5,6,7,8,9],[10,15,20,25,30,35,40,50],[50,55,65,75,85,95],[100,150,200,250,350,450,550,750,850],[1000,1100,1200,1500,1750,2000,2500]].map((a,k)=>{
+const units=[' numara',' litre',' lira',' lira',' lira'],ru=['-я колонка',' л',' ₺',' ₺',' ₺']
+return shuffle(a).slice(0,3).map(n=>({tr:sayNum(n)+units[k],ru:n+ru[k]}))
+})
+}
+function beginFast(){
+let pool=lines[fast]
+round={pos:0,items:fast===2?numberQuestions():shuffle(pool).slice(0,5).map(x=>[x,...shuffle(pool.filter(a=>a!==x)).slice(0,2)]),errors:[]}
+fastNext()
+}
+function fastNext(){
+let q=round;scrollTo(0,0)
+if(q.pos===q.items.length){main.innerHTML=`<div class="quick"><h1>Верно · ${q.items.length-q.errors.length} из ${q.items.length}</h1>${q.errors.length?'<button class="primary" onclick="retryFast()">Повторить ошибки</button>':''}<button class="primary" onclick="beginFast()">Ещё пять</button><button class="green" onclick="fastHome()">К фразам</button></div>`;return}
+q.opts=shuffle(q.items[q.pos]);q.x=q.items[q.pos][0];q.chosen=null;q.reveal=false;drawFast();playText(q.x.tr)
+}
+function retryFast(){round={pos:0,items:round.errors,errors:[]};fastNext()}
+function drawFast(){
+let {pos,items,x,opts,chosen,reveal}=round
+main.innerHTML=`<div class="quick"><div class="line"><button class="green" onclick="fastHome()">К фразам</button><small>${pos+1} из ${items.length}</small></div><h2>${fastNames[fast]}</h2>
+<div class="note"><div class="line"><button onclick="playText(round.x.tr)">${icon(4)} Повторить</button><button onclick="playText(round.x.tr,true)">Медленнее</button></div>
+${chosen||reveal?`<h2 lang="tr">${x.tr}</h2>`:'<button class="green" onclick="round.reveal=true;drawFast()">Показать текст</button>'}</div>
+${opts.map((a,j)=>`<button class="choice ${chosen?a===x?'good':a===chosen?'bad':'':''}" ${chosen?'disabled':''} onclick="fastPick(${j})">${chosen&&a===x?'✓ ':chosen===a?'× ':''}${a.ru}</button>`).join('')}
+${chosen?`<h2>${chosen===x?'Верно!':'Ответ · '+x.ru}</h2>${x.reply?replyBlock(x,lines[fast].indexOf(x)):''}<button class="primary" onclick="round.pos++;fastNext()">${pos+1===items.length?'Итоги':'Дальше'}</button>`:''}</div>`
+}
+function fastPick(j){if(round.chosen)return;round.chosen=round.opts[j];if(round.chosen!==round.x)round.errors.push(round.items[round.pos]);drawFast()}
+
 start(state.lesson)
+fastHome()
 function openLink(){
 const id=location.hash.slice(1)
+if(fastIDs.includes(id)){fastHome(fastIDs.indexOf(id));history.replaceState(null,'',location.pathname+location.search);return}
 if(Object.hasOwn(languages,id)){filter=0;search='';cueLang=id;view(2);history.replaceState(null,'',location.pathname+location.search);return}
 if(['food','car','read'].includes(id)){filter=['read','food','car'].indexOf(id);view(1);if(!filter)beginRead();history.replaceState(null,'',location.pathname+location.search)}
 }

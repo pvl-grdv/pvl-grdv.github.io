@@ -491,6 +491,14 @@ return '<svg aria-hidden="true" class="roadpic" viewBox="0 0 100 100" font-famil
 }
 function realReading(food){
 const items=food?[
+["Kuru Fasulye Menü","Что обычно подают к фасоли в этом меню?","У Esnaf Lokantası в Анталье в наборе фасоль, рис дня, сезонный салат, маринованные огурцы и половина хлеба. Состав набора уточняйте."],
+["Nohut Yemeği","Это мясо или бобовые?","Nohut — нут. Блюдо из нута, иногда с мясом. Etli означает с мясом."],
+["İzmir Köfte","Что за блюдо?","Тефтели по-измирски, обычно с картофелем и томатным соусом. Köfte часто содержит хлеб или сухари."],
+["Seçeceğiniz Pilav","Что можно выбрать?","Гарнир из риса или булгура на выбор, если оба есть. Seçeceğiniz — который вы выберете."],
+["Cacık veya Salata","Что значит veya?","Или. Cacık — йогурт с огурцом, часто с чесноком."],
+["Ev Yapımı Kayseri Mantısı","На что похоже блюдо?","Мелкие домашние пельмени по-кайсерийски, обычно с мясом, йогуртом и соусом."],
+["Çorba + Nohut Yemeği","Это одно блюдо или набор?","Суп и нут. В наборе Serap Lokantası также предлагают выбрать рис или булгур и йогурт с огурцом либо салат."],
+["Günün Yemeği","Что спросить у витрины?","Что сегодня приготовили. Bugün ne var? — Что сегодня есть?"],
 ['Mercimek · Ezogelin · Domates','Какие два супа с чечевицей?','Mercimek и Ezogelin. Во втором обычно есть ещё булгур или рис. Domates — томатный.'],
 ['Dil · Paça','Что заказать, если любите язык?','Dil — язык. Paça — суп из ножек.'],
 ['Kremalı tavuk','Есть ли сливки?','Да. Krema — сливки, а -lı значит «с». Tavuk — курица.'],
@@ -500,7 +508,7 @@ const items=food?[
 ['ÇORBACI','Где искать суп?','Здесь. Çorba — суп, çorbacı — заведение, которое специализируется на супах.'],
 ['ÜCRETLİ OTOPARK GİRİŞİ','Можно ли припарковаться бесплатно?','Это въезд на платную парковку. Giriş — вход или въезд. Бесплатно — ücretsiz.'],
 ['🅿️ 🚰 🍴 ☕  500 m','Что будет через полкилометра?','Зона отдыха с парковкой, питьевой водой, едой и кафе. Стоимость парковки не указана.']]
-return '<details class="why"><summary>'+ (food?'Читаем меню Güderler · Мерсин':'Читаем вывески с дороги')+'</summary><p class="muted">'+(food?'Слова с доски меню, сгруппированные для практики.':'Вывеска и название Güderler, пример таблички парковки и знака зоны отдыха.')+'</p>'+items.map(([tr,q,a])=>`<div style="padding:14px 0;border-top:1px solid #8885"><b lang="tr" style="font-size:1.15rem">${tr}</b><p>${q}</p><details><summary>Проверить себя</summary><p>${a}</p></details></div>`).join('')+'</details>'
+return '<details class="why"><summary>'+ (food?'Меню локантасы · практика':'Читаем вывески с дороги')+'</summary><p class="muted">'+(food?'Названия из меню Esnaf Lokantası в Анталье и Serap Lokantası в Измире. Состав типичный, уточняйте на месте.':'Вывеска и название Güderler, пример таблички парковки и знака зоны отдыха.')+'</p>'+items.map(([tr,q,a])=>`<div style="padding:14px 0;border-top:1px solid #8885"><b lang="tr" style="font-size:1.15rem">${tr}</b><p>${q}</p><details><summary>Проверить себя</summary><p>${a}</p></details></div>`).join('')+(food?'<p><a href="https://www.yemeksepeti.com/restaurant/pb2z/esnaf-lokantasi-pb2z" target="_blank" rel="noopener">Esnaf Lokantası</a> · <a href="https://www.yemeksepeti.com/restaurant/ewd7/serap-lokantasi-and-manti-evi" target="_blank" rel="noopener">Serap Lokantası</a></p>':'')+'</details>'
 }
 function roadList(){
 main.innerHTML=`<div class="quick"><button class="green" onclick="fastHome()">К практике</button><h1>Знаки и надписи</h1><p class="muted">Учебные рисунки и турецкие названия. На дороге часто будет только символ.</p><button class="primary" onclick="trainRoad()">Узнать 5 знаков и надписей</button>${realReading(false)}<p><a class="green" href="https://www.kgm.gov.tr/SiteCollectionDocuments/KGMdocuments/Trafik/IsaretlerElKitabi/duseyisaretleme.pdf" target="_blank" rel="noopener">Официальная таблица KGM</a></p>${roads.map((d,i)=>`<article class="road">${signPic(d)}<div><b>${d.ru}</b><br><button class="green" onclick="playText(roads[${i}].tr.toLocaleLowerCase('tr'))">${icon(4)} ${d.tr}</button><div class="muted">${d.why}</div></div></article>`).join('')}</div>`;scrollTo(0,0)

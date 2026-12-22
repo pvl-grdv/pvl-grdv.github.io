@@ -296,7 +296,7 @@ return voicesTR().map(v=>{
  const n=seen.get(base)||0
  seen.set(base,n+1)
  const uri=String(v.voiceURI||'')
- const level=/premium/i.test(uri)?'Premium':/enhanced/i.test(uri)?'Enhanced':/compact/i.test(uri)?'Compact':''
+ const level=/premium/i.test(uri)?'Premium':/enhanced/i.test(uri)?'Enhanced':/super-compact/i.test(uri)?'Super Compact':/compact/i.test(uri)?'Compact':''
  const label=v.name+(level&&!v.name.toLowerCase().includes(level.toLowerCase())?' · '+level:'')+(v.localService?' · на устройстве':'')
  return {v,key:base+':'+n,label}
 }).map((r,i,rows)=>{
@@ -323,7 +323,7 @@ sel.replaceChildren(new Option('Выбор браузера · tr-TR',''))
 for(let r of rows)sel.add(new Option(r.label,r.key))
 sel.value=current?.key||''
 const cem=rows.some(({v})=>/cem/i.test(v.name+' '+v.voiceURI))
-$('#voiceHint').textContent=(current?'Выбран '+current.label+'. ':'Голос выбирает браузер. ')+(cem?'Cem доступен в списке.':rows.length?'Браузер не показывает Cem. Выбор голоса в iOS может отличаться.':'Список пока пуст. Обновите его после загрузки голоса.')
+$('#voiceHint').textContent=(current?'Выбран '+current.label+'. ':'Голос выбирает браузер. ')+(cem?'Cem доступен в списке.':rows.length?'Cem недоступен сайту. На iPhone можно попробовать системное чтение.':'Список пока пуст. Обновите его после загрузки голоса.')
 const details=$('#voiceData')
 if(details)details.textContent=rows.map(r=>r.label+' · '+r.v.lang+' · '+r.v.voiceURI).join('\n')||'Нет голосов tr-TR'
 voiceLabel()
@@ -341,10 +341,22 @@ box.innerHTML=`<div class="line"><h2>Озвучка</h2><button class="green" on
 <div class="line"><label for="tempo">Скорость</label><b class="rateValue">${speedLabel()}</b></div>
 <input type="range" min="0.5" max="1.25" step="0.05" id="tempo" value="${speed()}" oninput="changeRate(this.value)">
 <div class="line">${[.6,.8,1,1.2].map(n=>`<button class="speedKey" onclick="changeRate(${n});previewVoice()">${String(n).replace('.',',')}×</button>`).join('')}</div>
-<label for="speakers">Турецкий голос</label><select id="speakers" onchange="chooseVoice(this.value)"></select><p id="voiceHint" class="muted"></p><button class="green" onclick="updateVoices()">Обновить список</button><details class="why"><summary>Какие голоса видит браузер?</summary><div id="voiceData" style="white-space:pre-wrap;overflow-wrap:anywhere"></div></details>
+<label for="speakers">Турецкий голос</label><select id="speakers" onchange="chooseVoice(this.value)"></select><p id="voiceHint" class="muted"></p><details class="why"><summary>Чтение iPhone</summary>
+<p id="iosText" lang="tr-TR" dir="ltr" style="font-size:1.3rem;line-height:1.4;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default"></p>
+<button class="speedKey" onclick="selectTurkish()">Выделить фразу</button>
+<p>Коснитесь выделения и выберите Speak. Если меню не появилось, зажмите слово и растяните выделение на всю фразу.</p>
+<p>Включите Settings → Accessibility → Read &amp; Speak → Speak Selection. В Voices → Turkish выберите голос. Скорость системного чтения задаётся в iOS.</p></details>
+<button class="green" onclick="updateVoices()">Обновить список</button><details class="why"><summary>Какие голоса видит браузер?</summary><div id="voiceData" style="white-space:pre-wrap;overflow-wrap:anywhere"></div></details>
 <button class="primary" onclick="previewVoice()">${icon(4)} ${lastPhrase?'Повторить фразу':'Послушать пример'}</button><p class="muted">Настройки сохраняются в этом браузере.</p>
-<details class="why"><summary>Как скачать голос на iPhone?</summary>По Wi-Fi откройте «Настройки» → «Универсальный доступ» → «Чтение вслух» или «Устный контент» → «Голоса» → «Турецкий». Загрузите улучшенный вариант, если он есть. Перезапустите Safari и проверьте этот список. Браузеру могут быть доступны не все системные голоса. Если Cem отсутствует, попробуйте «Выбор браузера». Это не гарантирует Cem. Перед выездом проверьте звук в авиарежиме.</details>`
-box.showModal();updateVoices()
+<details class="why"><summary>Как скачать голос на iPhone?</summary>По Wi-Fi откройте «Настройки» → «Универсальный доступ» → «Чтение вслух» или «Устный контент» → «Голоса» → «Турецкий». Загрузите улучшенный вариант, если он есть. Safari может не показывать даже загруженные голоса. Перед выездом проверьте звук в авиарежиме.</details>`
+$('#iosText').textContent=lastPhrase||'Merhaba! İki çay, lütfen.'
+box.showModal();box.scrollTop=0;updateVoices()
+}
+function selectTurkish(){
+const range=document.createRange(),sel=window.getSelection()
+range.selectNodeContents($('#iosText'))
+sel.removeAllRanges()
+sel.addRange(range)
 }
 function previewVoice(){playText(lastPhrase||'Merhaba! İki çay, lütfen.')}
 function speak(i,phrase){

@@ -8,8 +8,9 @@
 .word,.cue{display:flex;align-items:center;gap:11px}.picture{font-size:24px;line-height:1.3;flex:none;max-width:3em}.cue{align-items:flex-start;margin-top:5px;line-height:1.4;font-size:16px}.cue strong{display:block;font-size:14px;color:#007064}.explain+.explain,.extra{margin-top:9px}.extra{border-top:1px solid #c8ddd6;padding-top:9px}.word{min-width:0}.word>span:last-child{min-width:0}.feedback .picture{font-size:21px}select{width:100%;background:white;color:inherit;border:2px solid #dbe4de;border-radius:14px;padding:11px;font:inherit;margin-top:12px}select+input{margin-top:9px}dialog{max-height:88svh;overflow:auto}.feedback .cue{font-size:15px}.note .cue{margin:0}.note{overflow-wrap:anywhere}@media(max-width:400px){dialog{padding:16px}.note{padding:11px}.picture{font-size:21px}.word{font-size:16px}}
 .quick{max-width:580px;margin:auto}.quicktabs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0 6px}.quicktabs button{background:white;border:1px solid #ceddd6;border-radius:14px;padding:10px 4px}.quicktabs button[aria-pressed=true]{background:#d8f2e9;border:2px solid #087967;color:#005747}.qrow{border-bottom:1px solid #d3dfd8;padding:10px 0}.qrow small{display:block;font-size:15px;font-weight:450}.qrow button[aria-expanded]:after{content:'＋';margin-left:auto;color:#00796b}.qrow button[aria-expanded=true]:after{content:'−'}.quick #num{margin:6px 0;font-size:20px}.quick .note{margin-top:9px}.quick .note h2{margin-top:6px}.quick h2{font-size:21px}.quick h1{font-size:24px}.quick .line>button.green{flex:none}.quick .note .audio{background:white}.quick .note .line button{font-size:15px}@media(max-width:410px){.quicktabs button{font-size:14px}.quick h1{font-size:21px}.quick .note{padding:10px}.quick .line>button.green{font-size:14px}}
 .dishEntry{display:flex;justify-content:space-between;align-items:center;width:100%;font-size:21px;background:#ffe4bc;padding:12px 15px;border-radius:16px;margin-top:13px;text-align:left}.dishEntry small,.dishName small{display:block;color:#435958;font-weight:500}.dishName{font-size:21px;text-align:left;line-height:1.4}.dishName small{color:#087466}.foodIndex{max-width:810px;margin:auto}.foodIndex select{min-width:0;font-size:16px;padding:10px 6px}.foodIndex h1{margin:8px 0}.foodIndex article{background:white;border-radius:17px;padding:15px;border:1px solid #dce4de}.foodIndex article>b{display:block;margin:7px 0 3px}.foodIndex article p{line-height:1.45;color:#405455}#foodList{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr))}.foodIndex .line{gap:5px}.foodIndex .line button{font-size:15px}.foodIndex .line .dishName{font-size:21px}.foodIndex .line .audio{margin-left:7px}.foodIndex .muted{max-width:480px}@media(min-width:761px){main:has(.foodIndex){padding-top:10px}}
-.foodNote{display:block;margin:7px 0 0;font-size:15px;color:#32544e;font-weight:400}</style>
-<header><b class="logo"></b><nav></nav><span class="score"></span></header><main></main><dialog></dialog><div hidden id="toast" role="status"></div>
+.foodNote{display:block;margin:7px 0 0;font-size:15px;color:#32544e;font-weight:400}.speedKey{padding:5px 10px;background:#d9eee8;color:#086254;border-radius:13px;white-space:nowrap}.speedKey svg{width:18px}#speechPanel h2{margin:0}#speechPanel label{display:block;margin:14px 0 4px}#speechPanel p{margin:10px 0}#tempo{padding:0;accent-color:#00796b;height:34px;margin-top:4px}.tools,.budgetgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.tools button,.budgetgrid button{font-size:15px;background:#e1ece7;border-radius:12px;padding:9px 4px}.budgetgrid [aria-pressed=true]{background:#08695c;color:white}.why{padding:8px 0;font-size:15px}.why summary{cursor:pointer;color:#00796b;font-weight:bold;padding:6px 0}.road{border-top:1px solid #cddbd6;display:flex;align-items:center;gap:16px;padding:15px 0}.road .roadpic,.road .plate{width:84px;flex:none}.roadpic{height:auto;width:122px}.plate{display:inline-block;background:#1b526b;color:white;border-radius:6px;text-align:center;padding:14px;font-size:19px;font-weight:700;overflow-wrap:anywhere}.road .plate{font-size:13px;padding:9px 4px;width:104px}.signTest{text-align:center;margin:18px 0}.road button{text-align:left}.road a{color:inherit}@media(max-width:760px){header .score{font-size:14px}header .score svg{width:18px}.speedKey{font-size:14px;min-height:40px}.tools button,.budgetgrid button{font-size:14px}.road{gap:10px}}@media(max-width:360px){header .speedKey svg{display:none}.logo svg{display:none}header .line{gap:5px}}
+</style>
+<header><b class="logo"></b><nav></nav><div class="line"><span id="speedSlot"></span><span class="score"></span></div></header><main></main><dialog></dialog><div hidden id="toast" role="status"></div>
 <script>
 const groups=`Первые слова|На границе
 Здравствуйте!|Merhaba!
@@ -284,10 +285,42 @@ $('nav').innerHTML=['Практика','Темы','Разговорник'].map(
 ;[lesson,topics,book][i]();scrollTo(0,0)
 }
 function sound(x){return `<button class="audio" aria-label="Прослушать по-турецки" onclick="speak(${all.indexOf(x)})">${icon(4)}</button>`}
-function turkishVoice(){return window.speechSynthesis?.getVoices().find(v=>/^tr(-|_|$)/i.test(v.lang))}
-function speak(i,slow=false,phrase){
-function fail(){let el=$('#toast');el.hidden=false;el.textContent='Не удалось воспроизвести. Проверьте турецкий голос в настройках устройства.';clearTimeout(timer);timer=setTimeout(()=>el.hidden=true,4000)}
-try{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(phrase??all[i].tr);u.lang='tr-TR';u.rate=slow ? .62 : .84;let v=turkishVoice();if(v)u.voice=v;u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))fail()};speechSynthesis.speak(u)}catch{fail()}
+function voicesTR(){return typeof window==='undefined'?[]:(window.speechSynthesis?.getVoices()||[]).filter(v=>/^tr(-|_|$)/i.test(v.lang))}
+function turkishVoice(){const a=voicesTR();return a.find(v=>v.voiceURI===state.speaker)||a.find(v=>v.localService)||a[0]}
+function speed(){return state.rate>=.5&&state.rate<=1.25?Number(state.rate):1}
+function speedLabel(){return String(speed()).replace('.',',')+'×'}
+function rateButton(){return '<button class="speedKey" aria-label="Темп и голос" onclick="settings()">'+icon(4)+' <span class="rateValue">'+speedLabel()+'</span></button>'}
+let lastPhrase=''
+function updateVoices(){
+const sel=$('#speakers')
+if(!sel)return
+sel.replaceChildren(new Option('Автоматически',''))
+for(let v of voicesTR())sel.add(new Option(v.name+(v.localService?' · на устройстве':''),v.voiceURI))
+sel.value=voicesTR().some(v=>v.voiceURI===state.speaker)?state.speaker:''
+const name=turkishVoice()?.name
+$('#voiceHint').textContent=name?'Сейчас выбран голос '+name:'Браузер сам выберет голос для tr-TR. Если слышите другой язык, проверьте настройки устройства.'
+}
+function changeRate(n){
+state.rate=Number(n);save()
+document.querySelectorAll('.rateValue').forEach(e=>e.textContent=speedLabel())
+$('#tempo').value=speed()
+}
+function settings(){
+let box=$('#speechPanel')
+if(!box){box=document.createElement('dialog');box.id='speechPanel';document.body.append(box)}
+box.innerHTML=`<div class="line"><h2>Озвучка</h2><button class="green" onclick="this.closest('dialog').close()">Готово</button></div>
+<div class="line"><label for="tempo">Скорость</label><b class="rateValue">${speedLabel()}</b></div>
+<input type="range" min="0.5" max="1.25" step="0.05" id="tempo" value="${speed()}" oninput="changeRate(this.value)">
+<div class="line">${[.6,.8,1,1.2].map(n=>`<button class="speedKey" onclick="changeRate(${n});previewVoice()">${String(n).replace('.',',')}×</button>`).join('')}</div>
+<label for="speakers">Турецкий голос</label><select id="speakers" onchange="state.speaker=this.value;save();updateVoices();previewVoice()"></select><p id="voiceHint" class="muted"></p>
+<button class="primary" onclick="previewVoice()">${icon(4)} ${lastPhrase?'Повторить фразу':'Послушать пример'}</button><p class="muted">Настройки сохраняются в этом браузере.</p>
+<details class="why"><summary>Как скачать голос на iPhone?</summary>По Wi-Fi откройте «Настройки» → «Универсальный доступ» → «Чтение вслух» или «Устный контент» → «Голоса» → «Турецкий». Загрузите улучшенный вариант, если он есть. Перезапустите Safari и проверьте этот список. Браузеру могут быть доступны не все системные голоса. Перед выездом проверьте звук в авиарежиме.</details>`
+box.showModal();updateVoices()
+}
+function previewVoice(){playText(lastPhrase||'Merhaba! İki çay, lütfen.')}
+function speak(i,phrase){
+function fail(){if($('#speechPanel')?.open){$('#voiceHint').textContent='Не удалось воспроизвести. Попробуйте другой голос.';return}let el=$('#toast');el.hidden=false;el.textContent='Не удалось воспроизвести. Проверьте турецкий голос в настройках устройства.';clearTimeout(timer);timer=setTimeout(()=>el.hidden=true,4000)}
+try{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(phrase??all[i].tr);u.lang='tr-TR';lastPhrase=u.text;u.rate=speed();let v=turkishVoice();if(v)u.voice=v;u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))fail()};speechSynthesis.speak(u)}catch{fail()}
 }
 const tips={'Tuvalet':'Tuvalet напоминает «туалет». Nerede значит «где».','Gece':'Gece — ночь. Представьте ночь, когда гаснут все гаджеты.','Sis':'В тумане всё СИЗое. Sis — туман.','Yol':'ЁЛки вдоль дороги. Yol — дорога.','Çay':'Ç читается как «ч». Çay — чай.','İki':'İki — два. Две чашки чая — iki çay.','Kar':'КАРкает ворона на снегу. Kar — снег.','Bir':'Bir — один. На одну порцию одна БИРка.','Kartla':'Kart — карта. Окончание -la подсказывает, чем платите.','Sağa':'Sağ — правая сторона. Sağa — направо.','Sola':'Sol — левая сторона. Sola — налево.','Depoyu':'Depo — бак. Представьте заправку рядом с депо.','Motorin':'Motorin — дизельное топливо. Benzin — бензин.','Elli':'Elli — пятьдесят. Представьте Элли с купюрой в 50 лир.','Boş':'Boş — пустой, свободный. Oda — комната.','Yüz':'Yüz — сто. İki yüz — две сотни.','Su':'Su — вода. Представьте, что от жары во рту СУхо.'}
 function tip(x){return x.note||Object.entries(tips).find(([w])=>x.tr.toLocaleLowerCase('tr').split(/[^a-zçğıöşü]+/).includes(w.toLocaleLowerCase('tr')))?.[1]}
@@ -297,6 +330,20 @@ const languages={ka:'Грузинский',en:'Английский',de:'Нем�
 let cueLang=''
 all.forEach((x,i)=>{x.picture=glyphs[i];x.links=pairs[i]||[]})
 function picture(x){return '<span class="picture" aria-hidden="true">'+x.picture+'</span>'}
+function grammar(t){
+for(let [re,msg] of [
+[/ücretsiz/i,'Ücret — плата. С -siz получается «без платы», с -li — «платный».'],
+[/ücretli/i,'Ücret — плата. Ücretli — платно, ücretsiz — бесплатно.'],
+[/var mı/i,'Var — есть. Добавили mı отдельным словом и получили вопрос «есть ли?».'],
+[/nerede/i,'Nerede — где, nereden — откуда, nereye — куда.'],
+[/ne kadar/i,'Ne kadar — сколько стоит или как долго. Подсказку даёт соседнее слово.'],
+[/kartla/i,'Kart — карта. Окончание -la показывает, чем платим.'],
+[/sız|siz|suz|süz/i,'У -sız четыре варианта по гласным. Soğansız — без лука, etsiz — без мяса.'],
+[/miyiz|mıyız/i,'В конце просьбы miyiz или mıyız относится к «мы». Для «я» вы услышите miyim или mıyım.'],
+[/lütfen/i,'Lütfen смягчает просьбу. Можно назвать нужное и добавить lütfen.']
+])if(re.test(t))return why(msg)
+return ''
+}
 function cue(x,expanded=false){
  const lang=expanded?cueLang:''
  const links=x.links.filter(([l])=>!lang||l===lang)
@@ -315,7 +362,7 @@ task.innerHTML=`<div class="line"><div class="meter">${items.map((_,j)=>'<i clas
 <div class="hint">${rev?'Что это значит?':'Как сказать по-турецки?'}</div><div class="line"><h1>${rev?x.tr:x.ru}</h1>${rev?sound(x):''}</div>
 ${opts.map((o,j)=>`<button ${pick?'disabled':''} class="choice ${pick?o===x?'good':o===pick?'bad':'':''}" onclick="answer(${j})"><span>${pick&&o===x?'✓':pick===o?'×':j+1}</span>${rev?o.ru:o.tr}</button>`).join('')}
 <div class="feedback line" aria-live="polite">${pick?`<div><b>${ok?'Верно!':'Правильный ответ отмечен ✓'}</b><div>${cue(x)}</div></div>${sound(x)}`:quiz.tip?cue(x):'<button class="green" onclick="quiz.tip=true;lesson()">💡 Подсказка</button>'}</div>
-<button class="primary" ${pick?'':'disabled'} onclick="advance()">${pos===n-1?'Итоги урока':'Дальше'}</button>`
+${pick?grammar(x.tr):''}<button class="primary" ${pick?'':'disabled'} onclick="advance()">${pos===n-1?'Итоги урока':'Дальше'}</button>`
 }
 function answer(j){
 let q=quiz;if(q.pick)return
@@ -340,7 +387,7 @@ function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f
 function results(){
 $('#results').innerHTML=all.map((x,i)=>match(x.i)&&(!cueLang||x.links.some(([l])=>l===cueLang))&&norm(x.ru+' '+x.tr+' '+groups[x.i].title+' '+x.picture+' '+x.links.map(a=>a[1]).join(' ')).includes(norm(search))?`<div class="tile"><button class="word" onclick="show(${i})">${picture(x)}<span>${x.tr}<small>${x.ru}</small>${foodNote(x)}</span></button>${sound(x)}</div>`:'').join('')||'Попробуйте другое слово.'
 }
-function show(i){let x=all[i];document.body.append($('#toast'));modal.innerHTML=`<div class="line">${sound(x)}<button class="green" onclick="speak(${i},true)">Медленнее</button><button onclick="modal.close()">Закрыть</button></div><h1>${x.tr}</h1><p>${x.ru}</p>${foodNote(x)}<div class="note">${cue(x,true)}</div><p class="muted" style="margin-top:16px" id="voiceName"></p>`;modal.showModal();modal.append($('#toast'));voiceLabel()}
+function show(i){let x=all[i];document.body.append($('#toast'));modal.innerHTML=`<div class="line">${sound(x)}${rateButton()}<button onclick="modal.close()">Закрыть</button></div><h1>${x.tr}</h1><p>${x.ru}</p>${foodNote(x)}<div class="note">${cue(x,true)}</div>${grammar(x.tr)}<p class="muted" style="margin-top:16px" id="voiceName"></p>`;modal.showModal();modal.append($('#toast'));voiceLabel()}
 const scenes=[
 [1,'В пекарне','PEYNİRLİ PİDE','Какую начинку вы получите?','Сыр','Фарш','Картофель','Peynir — сыр. Суффикс -li означает «с». Для сравнения, kıymalı — с фаршем.'],
 [1,'В кофейне','SADE TÜRK KAHVESİ','Что принесут к столику?','Кофе без сахара','Сладкий кофе','Кофе с молоком','Sade — без добавок. Если нужен сладкий кофе, попросите şekerli.'],
@@ -374,7 +421,98 @@ function voiceLabel(){
 let el=$('#voiceName')
 if(el)el.textContent='Голос · '+(turkishVoice()?.name||'по выбору браузера (tr-TR)')
 }
-if(typeof window!=='undefined')window.speechSynthesis?.addEventListener?.('voiceschanged',voiceLabel)
+if(typeof window!=='undefined')window.speechSynthesis?.addEventListener?.('voiceschanged',()=>{voiceLabel();updateVoices()})
+const roads=`stop|DUR|Полностью остановитесь|TT-2 · Красный восьмиугольник. Durmak — останавливаться.
+yield|YOL VER|Уступите дорогу|TT-1 · Перевёрнутый треугольник. Yol — дорога, ver — дай.
+noentry|GİRİŞİ OLMAYAN YOL|Въезд запрещён|TT-4 · Белая полоса поперёк красного круга. Giriş — въезд.
+closed|TAŞIT TRAFİĞİNE KAPALI YOL|Движение транспорта запрещено|TT-5 · Белый круг с красным ободком. Kapalı — закрытый.
+park|PARK ETMEK YASAKTIR|Стоянка запрещена|P-1 · Одна красная черта. Park etmek — парковаться.
+halt|DURAKLAMA VE PARK ETMEK YASAKTIR|Остановка и стоянка запрещены|P-2 · Красный крест. Duraklama — остановка.
+speed|AZAMİ HIZ SINIRLAMASI|Максимум 50 км/ч|TT-29 · В этом примере на знаке 50. Hız — скорость, azami — максимальный.
+alert|DİKKAT|Внимание, опасность|T-20 · Восклицательный знак. Уточнение может быть на табличке ниже.
+both|İKİ YÖNLÜ TRAFİK|Двустороннее движение|T-19 · Две встречные стрелки. İki — два, yön — направление.
+ice|GİZLİ BUZLANMA|Возможен скрытый гололёд|T-37 · Gizli — скрытый, buz — лёд.
+text|ZİNCİR TAKMAK MECBURİDİR|Обязательны цепи противоскольжения|TT-42a · Zincir — цепь, mecburi — обязательный. На знаке изображена шина с цепями.
+text|ZİNCİR TAKMA MECBURİYETİ SONU|Конец требования использовать цепи|TT-42b · Sonu — окончание. Смотрите на последнее слово.
+text|KARŞIDAN GELENE YOL VER|Уступите встречному транспорту|TT-3 · Karşıdan — с противоположной стороны.
+text|YOLDA ÇALIŞMA|Дорожные работы|T-15 · Çalışma — работа. На табло также встречается Yol çalışması.
+text|DÜŞÜK BANKET|Обочина ниже проезжей части|T-36 · Banket — обочина, düşük — низкий.
+text|GÜMRÜK|Таможня, остановка обязательна|TT-31 · Durmadan geçmek yasaktır — проезд без остановки запрещён.
+text|YOL KAPALI|Дорога закрыта|Не путайте с açık — открыта.
+text|TEK YÖN|Одностороннее движение|Tek — один, yön — направление.
+text|YANDAN RÜZGÂR|Боковой ветер|T-18 · Yandan — сбоку, rüzgâr — ветер.
+text|GEÇME YASAĞI SONU|Конец запрета обгона|TT-34 · Sonu отменяет именно названный запрет.`.split('\n').map(r=>{let [shape,tr,ru,why]=r.split('|');return {shape,tr,ru,why}})
+function signPic(d){
+if(d.shape==='text')return '<span class="plate" lang="tr">'+d.tr+'</span>'
+const red='#cd2028',ring='<circle cx="50" cy="50" r="43" fill="white" stroke="'+red+'" stroke-width="10"/>',tri='<path d="M50 9L5 88H95Z" fill="white" stroke="'+red+'" stroke-width="8" stroke-linejoin="round"/>'
+let art={stop:'<path fill="#c4212d" stroke="white" stroke-width="3" d="M30 2H70L98 30V70L70 98H30L2 70V30Z"/><text x="50" y="62" fill="white" font-size="34">DUR</text>',yield:'<g transform="rotate(180 50 50)">'+tri+'</g>',noentry:'<circle cx="50" cy="50" r="48" fill="#ce2028"/><path stroke="white" stroke-width="16" d="M15 50H85"/>',closed:ring,speed:ring+'<text x="50" y="65" font-size="43">50</text>',alert:tri+'<text x="50" y="78" font-size="53">!</text>',both:tri+'<path d="M35 52h6v16h5l-8 11-9-11h6zM57 77h6V57h5L60 46 52 57h5z"/>',ice:tri+Array.from({length:6},(_,i)=>'<path transform="rotate('+i*60+' 50 60)" fill="none" stroke="#111" stroke-width="3" d="M50 60V39M44 43L50 49 56 43"/>').join('')}[d.shape]||'<circle cx="50" cy="50" r="44" fill="#164da1" stroke="#cd2028" stroke-width="9"/><path stroke="#cd2028" stroke-width="8" d="M19 19L81 81'+(d.shape==='halt'?'M19 81L81 19':'')+'"/>'
+return '<svg aria-hidden="true" class="roadpic" viewBox="0 0 100 100" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle">'+art+'</svg>'
+}
+function roadList(){
+main.innerHTML=`<div class="quick"><button class="green" onclick="fastHome()">К практике</button><h1>Знаки и надписи</h1><p class="muted">Учебные рисунки и турецкие названия. На дороге часто будет только символ.</p><button class="primary" onclick="trainRoad()">Узнать 5 знаков и надписей</button><p><a class="green" href="https://www.kgm.gov.tr/SiteCollectionDocuments/KGMdocuments/Trafik/IsaretlerElKitabi/duseyisaretleme.pdf" target="_blank" rel="noopener">Официальная таблица KGM</a></p>${roads.map((d,i)=>`<article class="road">${signPic(d)}<div><b>${d.ru}</b><br><button class="green" onclick="playText(roads[${i}].tr.toLocaleLowerCase('tr'))">${icon(4)} ${d.tr}</button><div class="muted">${d.why}</div></div></article>`).join('')}</div>`;scrollTo(0,0)
+}
+function trainRoad(){
+const chosen=shuffle([...shuffle(roads.slice(0,10)).slice(0,3),...shuffle(roads.slice(10)).slice(0,2)])
+round={road:true,pos:0,errors:[],items:chosen.map(d=>{let alt=shuffle(roads.filter(a=>a!==d));if(['park','halt'].includes(d.shape))alt.sort((a,b)=>Number(['park','halt'].includes(b.shape))-Number(['park','halt'].includes(a.shape)));return [d,...alt.slice(0,2)]})};fastNext()
+}
+const budget=`🍲|Обед в локанте|Трабзон и Орду|Ищите Kent Lokantası — муниципальную столовую. В esnaf lokantası обычно выбирают у витрины. В обед выбор шире. Сначала узнайте, что входит в цену.
+Günün menüsü ne kadar?|Сколько стоит меню дня?|Günün — дня. В menüsü появляется -sü, как в çorbası в названии супа.
+Pilav dahil mi?|Рис входит в цену?|Dahil — включено. Mi превращает утверждение в вопрос.
+Yarım porsiyon olur mu?|Можно полпорции?|Yarım — половина. Сравните yarım kilo.
+Servis ücreti var mı?|Есть плата за обслуживание?|Var mı — есть ли. Ответы var и yok означают «есть» и «нет».
+
+🥙|За что берут деньги|Мерсин и Эрзурум|До заказа тантуни уточните размер порции. У стойки с cağ kebabı спросите, сколько стоит один шампур. Угощение или отдельную позицию в счёте лучше уточнить заранее.
+Bu fiyat bir şiş için mi?|Это цена за один шампур?|İçin стоит после слова и означает «для» или «за».
+Bir porsiyonda kaç şiş var?|Сколько шампуров в порции?|Porsiyon + da — в порции. Kaç спрашивает о количестве.
+Bu ikram mı?|Это угощение?|Bu — это. İkram — угощение от заведения.
+Bir tane yeter, teşekkürler.|Одной штуки достаточно, спасибо.|Tane используют при счёте предметов. İki tane — две штуки.
+
+🌙|Ночёвка в машине|Мыс Ясона и Киликия|Спросите про ночь отдельно от дневной парковки. Узнайте, можно ли выйти в туалет после закрытия кафе и не запирают ли ворота. Если есть сомнения, ищите другую стоянку.
+Bu gece arabada uyuyabilir miyiz?|Можно сегодня ночью поспать в машине?|Araba — машина. Arabada — в машине. -da обозначает место.
+Tuvalet gece de açık mı?|Туалет и ночью открыт?|Отдельное de значит «тоже». Gece de — и ночью.
+Kapı gece kilitleniyor mu?|Ворота на ночь запирают?|Kapı — дверь или ворота. Gece — ночью.
+Sabaha kadar kalmak ne kadar?|Сколько стоит остаться до утра?|Sabaha kadar — до утра, ne kadar — сколько.
+
+🛎️|Комната на троих|Эрзурум и Сивас|На вывесках ищите öğretmenevi — дом учителя, misafirhane — гостевой дом. Уточните, принимают ли туристов, и попросите общую цену за троих с отоплением.
+Dışarıdan misafir kabul ediyor musunuz?|Принимаете гостей со стороны?|Dışarı — снаружи, -dan — откуда. Dışarıdan значит «со стороны».
+İki yetişkin ve bir çocuk için bir gecelik oda var mı?|Есть на одну ночь номер для двоих взрослых и ребёнка?|Gece — ночь. Bir gecelik — на одну ночь.
+Fiyat kişi başı mı, oda başı mı?|Цена за человека или за комнату?|Kişi — человек, oda — комната. Başı подсказывает единицу расчёта.
+Kahvaltı ve ısıtma dahil mi?|Завтрак и отопление включены?|Ve соединяет два слова, как русское «и».
+
+🎟️|Прогулка или билет|Каппадокия и Киликия|Вход в музей, посещение отдельных объектов и стоянка могут оплачиваться отдельно. Спросите про возраст ребёнка и итоговую сумму до покупки.
+Yürüyüş yolu ücretsiz mi?|Пешеходная тропа бесплатная?|Ücret — плата. Ücretsiz — без платы, ücretli — платный.
+Bu bilet nerelerde geçerli?|Где действует этот билет?|Nerede — где, nerelerde — в каких местах.
+Kızım yedi yaşında. Ona da bilet gerekiyor mu?|Дочке семь лет. Ей тоже нужен билет?|Kız — дочь или девочка. Kızım — моя дочь.
+Otopark dahil toplam ne kadar?|Сколько всего с парковкой?|Toplam — итог. Уловили это слово — слушайте сумму.
+
+🛒|Покупки по дороге|Рынок и пекарня|На рынке сравните цену за килограмм и за штуку. В пекарне fırın удобно взять симит или выпечку с сыром. Если покупаете орехи, уточните цену за вес.
+Kilosu ne kadar?|Сколько стоит килограмм?|Kilo — килограмм. Kilosu — килограмм этого товара.
+Tane mi, kilo mu?|За штуку или за килограмм?|В вопросе с выбором частицу можно услышать дважды.
+İki yüz elli gram alabilir miyim?|Можно 250 граммов?|İki yüz — две сотни. Прибавьте elli и получите 250.
+Daha ucuzu var mı?|Есть что-то дешевле?|Ucuz — дешёвый, daha ucuz — дешевле.
+
+⛽|Газ и маршрут|АЗС и развязки|На табло сравнивайте строку Otogaz. Уточните цену за литр и сумму заправки. На развязке платную дорогу можно узнать по слову ücretli.
+Otogazın litresi ne kadar?|Сколько стоит литр газа?|Otogazın — газа. Litresi — его литр.
+Beş yüz liralık, lütfen.|На пятьсот лир, пожалуйста.|Lira — лира. Liralık после суммы значит «на столько-то лир».
+Bu yol ücretli mi?|Эта дорога платная?|Bu yol — эта дорога. Ücretli mi — платная ли.
+Ücretsiz bir yol var mı?|Есть бесплатная дорога?|Bir здесь значит «какая-нибудь», а var mı спрашивает, есть ли она.
+
+♨️|Хаммам и душ|После ночёвки в машине|Сначала узнайте, есть ли семейная кабина и можно ли с ребёнком. Спросите цену за час для всей семьи, входят ли полотенца.
+Aile kabini var mı?|Есть семейная кабина?|Aile — семья. Kabin — кабина. Вместе aile kabini.
+Çocukla girebilir miyiz?|Можно войти с ребёнком?|Çocuk — ребёнок. -la добавляет смысл «с».
+Bir saat için toplam ne kadar?|Сколько за час за всех?|Bir saat — один час. Toplam просит назвать итог.
+Havlu için ayrıca ücret var mı?|За полотенце нужно доплачивать?|Ayrıca — отдельно, дополнительно.`.split('\n\n').map(block=>{let [head,...rows]=block.split('\n');return {head:head.split('|'),rows:rows.map(r=>r.split('|'))}})
+function why(s){return s?`<details class="why"><summary>Почему так?</summary><div>${s}</div></details>`:''}
+function cheap(i=0){
+let {head:[em,title,where,info],rows}=budget[i]
+main.innerHTML=`<div class="quick"><button class="green" onclick="fastHome()">К практике</button><h1>Поездка без переплат</h1><div class="budgetgrid">${budget.map((b,j)=>`<button aria-pressed="${i===j}" onclick="cheap(${j})">${b.head[0]} ${b.head[1]}</button>`).join('')}</div><div class="note"><b>${where}</b><div>${info}</div></div>${rows.map(([tr,ru,g],j)=>`<div class="qrow"><div class="line"><button class="word" onclick="bigBudget(${i},${j})"><span>${tr}<small>${ru}</small></span></button><button class="audio" aria-label="Слушать" onclick="playText(budget[${i}].rows[${j}][0])">${icon(4)}</button></div>${why(g)}</div>`).join('')}</div>`
+scrollTo(0,0)
+}
+function bigBudget(i,j){
+const [tr,ru,g]=budget[i].rows[j]
+document.body.append($('#toast'));modal.innerHTML=`<div class="line"><button class="audio" aria-label="Слушать" onclick="playText(budget[${i}].rows[${j}][0])">${icon(4)}</button>${rateButton()}<button onclick="modal.close()">Закрыть</button></div><h1>${tr}</h1><p>${ru}</p>${why(g)}`;modal.showModal();modal.append($('#toast'))
+}
+
 const fastNames=['🍽️ В кафе','⛽ Газ / LPG','🔢 Числа','💬 Бытовые фразы','🎟️ Музей','🅿️ Парковка']
 const fastIDs=['cafe','fuel','numbers','everyday','museum','parking']
 const lines=`Kaç kişisiniz?|Сколько вас человек?|Üç kişiyiz.|Нас трое.
@@ -477,7 +615,7 @@ return (help?'<div class="note">'+help+'</div>':'')+(asks[i].length?'<h2>Что 
 function bigAsk(i,j){
 let [tr,ru]=asks[i][j]
 document.body.append($('#toast'))
-modal.innerHTML=`<div class="line"><button class="audio" aria-label="Слушать" onclick="playText(asks[${i}][${j}][0])">${icon(4)}</button><button class="green" onclick="playText(asks[${i}][${j}][0],true)">Медленнее</button><button onclick="modal.close()">Закрыть</button></div><h1 lang="tr">${tr}</h1><p>${ru}</p>`
+modal.innerHTML=`<div class="line"><button class="audio" aria-label="Слушать" onclick="playText(asks[${i}][${j}][0])">${icon(4)}</button>${rateButton()}<button onclick="modal.close()">Закрыть</button></div><h1 lang="tr">${tr}</h1><p>${ru}</p>${grammar(tr)}`
 modal.showModal();modal.append($('#toast'))
 }
 
@@ -648,7 +786,7 @@ $('#foodList').innerHTML=menuPool.map(d=>`<article><div class="line"><button onc
 }
 function openFood(id){
 const d=dishes[id];document.body.append($('#toast'))
-modal.innerHTML=`<div class="line"><b>Спросить о составе</b><button class="green" onclick="modal.close()">Закрыть</button></div>${d?`<h2>${d.tr}</h2><b>${d.ru}</b><p>${d.ingredients}</p>`:''}${foodAsk.map(([tr,ru],i)=>`<div class="qrow line"><button class="word" onclick="playText(foodAsk[${i}][0])"><span>${tr}<small>${ru}</small></span></button><button class="audio" aria-label="Слушать медленно" onclick="playText(foodAsk[${i}][0],true)">${icon(4)}</button></div>`).join('')}`
+modal.innerHTML=`<div class="line"><b>Состав</b>${rateButton()}<button class="green" onclick="modal.close()">Закрыть</button></div>${d?`<h2>${d.tr}</h2><b>${d.ru}</b><p>${d.ingredients}</p>`:''}${foodAsk.map(([tr,ru],i)=>`<div class="qrow line"><button class="word" onclick="playText(foodAsk[${i}][0])"><span>${tr}<small>${ru}</small></span></button><button class="audio" aria-label="Слушать" onclick="playText(foodAsk[${i}][0])">${icon(4)}</button></div>`).join('')}`
 modal.showModal();modal.append($('#toast'));modal.scrollTop=0
 }
 function trainFood(){
@@ -656,12 +794,13 @@ round={food:true,pos:0,items:shuffle(menuPool).slice(0,5).map(x=>[x,...shuffle(m
 }
 
 let fast=0,round
-function playText(t,slow=false){speak(-1,slow,t)}
+function playText(t){speak(-1,t)}
 function fastHome(i=fast){
 fast=i;round=null;tab=0
 $('nav').innerHTML=['Практика','Темы','Разговорник'].map((s,j)=>`<button class="${j===0?'on':''}" onclick="${j?'view('+j+')':'fastHome()'}">${icon(j)}${s}</button>`).join('')
 main.innerHTML=`<div class="quick"><div class="line"><h1>Турецкий в дороге</h1><button class="green" onclick="view(0)">К уроку</button></div>
 <div class="quicktabs">${fastNames.map((s,k)=>`<button aria-pressed="${i===k}" onclick="fastHome(${k})">${s}</button>`).join('')}</div>
+<div class="tools"><button onclick="cheap()">🪙 Без переплат</button><button onclick="roadList()">🛑 Знаки</button></div>
 ${i===0?'<button class="dishEntry" onclick="menuRender()"><span>Что в меню?<small>110 блюд и напитков · состав и регионы</small></span>🍲</button>':''}
 <button class="primary" onclick="beginFast()">${icon(4)} На слух · 5 вопросов</button>
 ${i===2?`<h2>Сколько это?</h2><label for="num">Введите число от 0 до 9999</label><div class="line"><input type="text" inputmode="numeric" id="num" maxlength="4" value="250" oninput="numChange()"><button class="audio" aria-label="Послушать число" onclick="numChange(true)">${icon(4)}</button></div><p id="spelled" class="green">iki yüz elli</p>`:''}
@@ -692,27 +831,29 @@ let pool=lines[fast]
 round={pos:0,items:fast===2?numberQuestions():quickSamples(pool),errors:[]}
 fastNext()
 }
-function backFromRound(){if(round.food)menuRender();else fastHome()}
+function backFromRound(){if(round.road)roadList();else if(round.food)menuRender();else fastHome()}
 function fastNext(){
 let q=round;scrollTo(0,0)
-if(q.pos===q.items.length){main.innerHTML=`<div class="quick"><h1>Верно · ${q.items.length-q.errors.length} из ${q.items.length}</h1>${q.errors.length?'<button class="primary" onclick="retryFast()">Повторить ошибки</button>':''}<button class="primary" onclick="round.food?trainFood():beginFast()">Ещё раз</button><button class="green" onclick="backFromRound()">${round.food?'К меню':'К фразам'}</button></div>`;return}
-q.opts=shuffle(q.items[q.pos]);q.x=q.items[q.pos][0];q.chosen=null;q.reveal=false;drawFast();playText(q.x.tr)
+if(q.pos===q.items.length){main.innerHTML=`<div class="quick"><h1>Верно · ${q.items.length-q.errors.length} из ${q.items.length}</h1>${q.errors.length?'<button class="primary" onclick="retryFast()">Повторить ошибки</button>':''}<button class="primary" onclick="round.road?trainRoad():round.food?trainFood():beginFast()">Ещё раз</button><button class="green" onclick="backFromRound()">${round.road?'К знакам':round.food?'К меню':'К фразам'}</button></div>`;return}
+q.opts=shuffle(q.items[q.pos]);q.x=q.items[q.pos][0];q.chosen=null;q.reveal=false;drawFast();if(!q.road)playText(q.x.tr)
 }
-function retryFast(){round={food:round.food,pos:0,items:round.errors,errors:[]};fastNext()}
+function retryFast(){round={road:round.road,food:round.food,pos:0,items:round.errors,errors:[]};fastNext()}
 function drawFast(){
 let {pos,items,x,opts,chosen,reveal}=round
-main.innerHTML=`<div class="quick"><div class="line"><button class="green" onclick="backFromRound()">${round.food?'К меню':'К фразам'}</button><small>${pos+1} из ${items.length}</small></div><h2>${round.food?'Что в меню?':fastNames[fast]}</h2>
-<div class="note"><div class="line"><button onclick="playText(round.x.tr)">${icon(4)} Повторить</button><button onclick="playText(round.x.tr,true)">Медленнее</button></div>
-${chosen||reveal?`<h2 lang="tr">${x.tr}</h2>`:'<button class="green" onclick="round.reveal=true;drawFast()">Показать текст</button>'}</div>
+main.innerHTML=`<div class="quick"><div class="line"><button class="green" onclick="backFromRound()">${round.road?'К знакам':round.food?'К меню':'К фразам'}</button><small>${pos+1} из ${items.length}</small></div><h2>${round.road?'Что означает знак?':round.food?'Что в меню?':fastNames[fast]}</h2>
+${round.road?`<div class="signTest">${signPic(x)}</div>`:`<div class="note"><div class="line"><button onclick="playText(round.x.tr)">${icon(4)} Повторить</button>${rateButton()}</div>
+${chosen||reveal?`<h2 lang="tr">${x.tr}</h2>`:'<button class="green" onclick="round.reveal=true;drawFast()">Показать текст</button>'}</div>`}
 ${opts.map((a,j)=>`<button class="choice ${chosen?a===x?'good':a===chosen?'bad':'':''}" ${chosen?'disabled':''} onclick="fastPick(${j})">${chosen&&a===x?'✓ ':chosen===a?'× ':''}${a.ru}</button>`).join('')}
-${chosen?`<h2>${chosen===x?'Верно!':'Ответ · '+x.ru}</h2>${round.food?'<div class="note"><b>'+x.ru+'</b><br>'+x.ingredients+'</div>':x.reply?replyBlock(x,lines[fast].indexOf(x)):''}<button class="primary" onclick="round.pos++;fastNext()">${pos+1===items.length?'Итоги':'Дальше'}</button>`:''}</div>`
+${chosen?`<h2>${chosen===x?'Верно!':'Ответ · '+x.ru}</h2>${round.road?'<div class="note"><b>'+x.tr+'</b><br>'+x.why+'</div>':round.food?'<div class="note"><b>'+x.ru+'</b><br>'+x.ingredients+'</div>':x.reply?replyBlock(x,lines[fast].indexOf(x)):''}<button class="primary" onclick="round.pos++;fastNext()">${pos+1===items.length?'Итоги':'Дальше'}</button>`:''}</div>`
 }
 function fastPick(j){if(round.chosen)return;round.chosen=round.opts[j];if(round.chosen!==round.x)round.errors.push(round.items[round.pos]);drawFast()}
 
+$('#speedSlot').innerHTML=rateButton()
 start(state.lesson)
 fastHome()
 function openLink(){
 const id=location.hash.slice(1)
+if(id==='budget'||id==='signs'){id==='budget'?cheap():roadList();history.replaceState(null,'',location.pathname+location.search);return}
 if(id==='menu'){menuRender();history.replaceState(null,'',location.pathname+location.search);return}
 if(fastIDs.includes(id)){fastHome(fastIDs.indexOf(id));history.replaceState(null,'',location.pathname+location.search);return}
 if(Object.hasOwn(languages,id)){filter=0;search='';cueLang=id;view(2);history.replaceState(null,'',location.pathname+location.search);return}

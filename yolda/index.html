@@ -9,7 +9,7 @@
 .quick{max-width:580px;margin:auto}.quicktabs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0 6px}.quicktabs button{background:white;border:1px solid #ceddd6;border-radius:14px;padding:10px 4px}.quicktabs button[aria-pressed=true]{background:#d8f2e9;border:2px solid #087967;color:#005747}.qrow{border-bottom:1px solid #d3dfd8;padding:10px 0}.qrow small{display:block;font-size:15px;font-weight:450}.qrow button[aria-expanded]:after{content:'＋';margin-left:auto;color:#00796b}.qrow button[aria-expanded=true]:after{content:'−'}.quick #num{margin:6px 0;font-size:20px}.quick .note{margin-top:9px}.quick .note h2{margin-top:6px}.quick h2{font-size:21px}.quick h1{font-size:24px}.quick .line>button.green{flex:none}.quick .note .audio{background:white}.quick .note .line button{font-size:15px}@media(max-width:410px){.quicktabs button{font-size:14px}.quick h1{font-size:21px}.quick .note{padding:10px}.quick .line>button.green{font-size:14px}}
 .dishEntry{display:flex;justify-content:space-between;align-items:center;width:100%;font-size:21px;background:#ffe4bc;padding:12px 15px;border-radius:16px;margin-top:13px;text-align:left}.dishEntry small,.dishName small{display:block;color:#435958;font-weight:500}.dishName{font-size:21px;text-align:left;line-height:1.4}.dishName small{color:#087466}.foodIndex{max-width:810px;margin:auto}.foodIndex select{min-width:0;font-size:16px;padding:10px 6px}.foodIndex h1{margin:8px 0}.foodIndex article{background:white;border-radius:17px;padding:15px;border:1px solid #dce4de}.foodIndex article>b{display:block;margin:7px 0 3px}.foodIndex article p{line-height:1.45;color:#405455}#foodList{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr))}.foodIndex .line{gap:5px}.foodIndex .line button{font-size:15px}.foodIndex .line .dishName{font-size:21px}.foodIndex .line .audio{margin-left:7px}.foodIndex .muted{max-width:480px}@media(min-width:761px){main:has(.foodIndex){padding-top:10px}}
 .foodNote{display:block;margin:7px 0 0;font-size:15px;color:#32544e;font-weight:400}.speedKey{padding:5px 10px;background:#d9eee8;color:#086254;border-radius:13px;white-space:nowrap}.speedKey svg{width:18px}#speechPanel h2{margin:0}#speechPanel label{display:block;margin:14px 0 4px}#speechPanel p{margin:10px 0}#tempo{padding:0;accent-color:#00796b;height:34px;margin-top:4px}.tools,.budgetgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.tools button,.budgetgrid button{font-size:15px;background:#e1ece7;border-radius:12px;padding:9px 4px}.budgetgrid [aria-pressed=true]{background:#08695c;color:white}.why{padding:8px 0;font-size:15px}.why summary{cursor:pointer;color:#00796b;font-weight:bold;padding:6px 0}.road{border-top:1px solid #cddbd6;display:flex;align-items:center;gap:16px;padding:15px 0}.road .roadpic,.road .plate{width:84px;flex:none}.roadpic{height:auto;width:122px}.plate{display:inline-block;background:#1b526b;color:white;border-radius:6px;text-align:center;padding:14px;font-size:19px;font-weight:700;overflow-wrap:anywhere}.road .plate{font-size:13px;padding:9px 4px;width:104px}.signTest{text-align:center;margin:18px 0}.road button{text-align:left}.road a{color:inherit}@media(max-width:760px){header .score{font-size:14px}header .score svg{width:18px}.speedKey{font-size:14px;min-height:40px}.tools button,.budgetgrid button{font-size:14px}.road{gap:10px}}@media(max-width:360px){header .speedKey svg{display:none}.logo svg{display:none}header .line{gap:5px}}
-</style>
+.entry100{background:#0a6159;color:white;width:100%;border-radius:14px;margin-top:10px;padding:12px 16px;font-size:18px}.entry100 small{color:white}.core100 article{border-bottom:1px solid #ccdbd4;padding:12px 0}.core100 small{display:block;font-weight:450;font-size:16px}.core100 .word b{font-size:23px;color:#006c60}.phrase100{background:#eaf1eb;padding:10px 12px;border-radius:12px;margin-top:8px}.phrase100 .audio{background:white}.core100 select{font-size:16px}.core100 input{margin-bottom:8px}.core100 .tools button{background:#006e62;color:white}.core100 article>.line:first-child{padding:0 12px}</style>
 <header><b class="logo"></b><nav></nav><div class="line"><span id="speedSlot"></span><span class="score"></span></div></header><main></main><dialog></dialog><div hidden id="toast" role="status"></div>
 <script>
 const groups=`Первые слова|На границе
@@ -829,7 +829,7 @@ fast=i;round=null;tab=0
 $('nav').innerHTML=['Практика','Темы','Разговорник'].map((s,j)=>`<button class="${j===0?'on':''}" onclick="${j?'view('+j+')':'fastHome()'}">${icon(j)}${s}</button>`).join('')
 main.innerHTML=`<div class="quick"><div class="line"><h1>Турецкий в дороге</h1><button class="green" onclick="view(0)">К уроку</button></div>
 <div class="quicktabs">${fastNames.map((s,k)=>`<button aria-pressed="${i===k}" onclick="fastHome(${k})">${s}</button>`).join('')}</div>
-<div class="tools"><button onclick="cheap()">🪙 Без переплат</button><button onclick="roadList()">🛑 Знаки</button></div>
+<button class="entry100 line" onclick="basicList()"><span>100 слов в дорогу</span><small>${state.basicPass.length} / 100</small></button><div class="tools"><button onclick="cheap()">🪙 Без переплат</button><button onclick="roadList()">🛑 Знаки</button></div>
 ${i===0?'<button class="dishEntry" onclick="menuRender()"><span>Что в меню?<small>110 блюд и напитков · состав и регионы</small></span>🍲</button>':''}
 <button class="primary" onclick="beginFast()">${icon(4)} На слух · 5 вопросов</button>
 ${i===2?`<h2>Сколько это?</h2><label for="num">Введите число от 0 до 9999</label><div class="line"><input type="text" inputmode="numeric" id="num" maxlength="4" value="250" oninput="numChange()"><button class="audio" aria-label="Послушать число" onclick="numChange(true)">${icon(4)}</button></div><p id="spelled" class="green">iki yüz elli</p>`:''}
@@ -860,16 +860,16 @@ let pool=lines[fast]
 round={pos:0,items:fast===2?numberQuestions():quickSamples(pool),errors:[]}
 fastNext()
 }
-function backFromRound(){if(round.road)roadList();else if(round.food)menuRender();else fastHome()}
+function backFromRound(){if(round.basic)basicList();else if(round.road)roadList();else if(round.food)menuRender();else fastHome()}
 function fastNext(){
 let q=round;scrollTo(0,0)
-if(q.pos===q.items.length){main.innerHTML=`<div class="quick"><h1>Верно · ${q.items.length-q.errors.length} из ${q.items.length}</h1>${q.errors.length?'<button class="primary" onclick="retryFast()">Повторить ошибки</button>':''}<button class="primary" onclick="round.road?trainRoad():round.food?trainFood():beginFast()">Ещё раз</button><button class="green" onclick="backFromRound()">${round.road?'К знакам':round.food?'К меню':'К фразам'}</button></div>`;return}
-q.opts=shuffle(q.items[q.pos]);q.x=q.items[q.pos][0];q.chosen=null;q.reveal=false;drawFast();if(!q.road)playText(q.x.tr)
+if(q.pos===q.items.length){main.innerHTML=`<div class="quick"><h1>Верно · ${q.items.length-q.errors.length} из ${q.items.length}</h1>${q.errors.length?'<button class="primary" onclick="retryFast()">Повторить ошибки</button>':''}<button class="primary" onclick="round.basic?trainBasics(round.basic==='errors'?'listen':round.basic):round.road?trainRoad():round.food?trainFood():beginFast()">Ещё раз</button><button class="green" onclick="backFromRound()">${round.basic?'К словам':round.road?'К знакам':round.food?'К меню':'К фразам'}</button></div>`;return}
+q.opts=shuffle(q.items[q.pos]);q.x=q.items[q.pos][0];q.chosen=null;q.reveal=false;if(q.basic){basicTest();if(q.basic!=='recall')playText(q.x.tr);return}drawFast();if(!q.road)playText(q.x.tr)
 }
-function retryFast(){round={road:round.road,food:round.food,pos:0,items:round.errors,errors:[]};fastNext()}
+function retryFast(){round={basic:round.basic,road:round.road,food:round.food,pos:0,items:round.errors,errors:[]};fastNext()}
 function drawFast(){
 let {pos,items,x,opts,chosen,reveal}=round
-main.innerHTML=`<div class="quick"><div class="line"><button class="green" onclick="backFromRound()">${round.road?'К знакам':round.food?'К меню':'К фразам'}</button><small>${pos+1} из ${items.length}</small></div><h2>${round.road?'Что означает знак?':round.food?'Что в меню?':fastNames[fast]}</h2>
+main.innerHTML=`<div class="quick"><div class="line"><button class="green" onclick="backFromRound()">${round.basic?'К словам':round.road?'К знакам':round.food?'К меню':'К фразам'}</button><small>${pos+1} из ${items.length}</small></div><h2>${round.road?'Что означает знак?':round.food?'Что в меню?':fastNames[fast]}</h2>
 ${round.road?`<div class="signTest">${signPic(x)}</div>`:`<div class="note"><div class="line"><button onclick="playText(round.x.tr)">${icon(4)} Повторить</button>${rateButton()}</div>
 ${chosen||reveal?`<h2 lang="tr">${x.tr}</h2>`:'<button class="green" onclick="round.reveal=true;drawFast()">Показать текст</button>'}</div>`}
 ${opts.map((a,j)=>`<button class="choice ${chosen?a===x?'good':a===chosen?'bad':'':''}" ${chosen?'disabled':''} onclick="fastPick(${j})">${chosen&&a===x?'✓ ':chosen===a?'× ':''}${a.ru}</button>`).join('')}
@@ -877,11 +877,184 @@ ${chosen?`<h2>${chosen===x?'Верно!':'Ответ · '+x.ru}</h2>${round.road
 }
 function fastPick(j){if(round.chosen)return;round.chosen=round.opts[j];if(round.chosen!==round.x)round.errors.push(round.items[round.pos]);drawFast()}
 
+const stacks=`Короткие ответы
+evet|да|Evet, lütfen.|Да, пожалуйста.
+hayır|нет, отказ|Hayır, teşekkürler.|Нет, спасибо.
+var|есть, имеется|Yer var mı?|Есть места?
+yok|нет, отсутствует|Yer yok.|Мест нет.
+tamam|хорошо, договорились|Tamam, bekleriz.|Хорошо, подождём.
+olur|ладно, можно|Olur, iki tane.|Давайте две штуки.
+olmaz|нельзя, не получится|Burada olmaz.|Здесь нельзя.
+değil|не является|Bu bizim değil.|Это не наше.
+lütfen|пожалуйста, при просьбе|Bir su, lütfen.|Одну воду, пожалуйста.
+teşekkürler|спасибо|Çok teşekkürler!|Большое спасибо!
+
+О чём спрашивают
+ne|что|Bu ne?|Что это?
+kim|кто|Kim geliyor?|Кто идёт?
+nerede|где|Tuvalet nerede?|Где туалет?
+nereye|куда|Nereye gidiyorsunuz?|Куда вы едете?
+nereden|откуда|Nereden geliyorsunuz?|Откуда вы едете?
+hangi|какой из нескольких|Hangi yol?|Какая дорога?
+kaç|сколько штук|Kaç kişisiniz?|Сколько вас человек?
+nasıl|как|Nasıl gideriz?|Как нам добраться?
+neden|почему|Neden kapalı?|Почему закрыто?
+mi|вопросительная частица|Ücretsiz mi?|Бесплатно?
+
+Люди и вещи
+ben|я|Ben ödeyeyim.|Давайте я заплачу.
+sen|ты|Sen ne istersin?|А ты что хочешь?
+biz|мы|Biz üç kişiyiz.|Нас трое.
+siz|вы|Siz de mi?|Вы тоже?
+bu|этот, это|Bu kaç lira?|Сколько это стоит в лирах?
+şu|вон этот|Şu masaya geçebilir miyiz?|Можно пересесть вон за тот столик?
+o|он, она, то|O bizim araba.|Вон та машина наша.
+şey|вещь, что-то|Başka bir şey?|Что-нибудь ещё?
+kişi|человек|İki kişi için.|Для двоих.
+çocuk|ребёнок|Bir çocuk bileti, lütfen.|Один детский билет, пожалуйста.
+
+Как связать слова
+ve|и|Çay ve kahve.|Чай и кофе.
+ama|но|Güzel ama pahalı.|Красиво, но дорого.
+de|тоже|Ben de.|Я тоже.
+için|для|Çocuk için.|Для ребёнка.
+bir|один, какой-то|Bir dakika!|Одну минуту!
+çok|много, очень|Çok güzel!|Очень вкусно!
+az|мало, немного|Az şekerli olsun.|С небольшим количеством сахара.
+daha|ещё, более|Bir tane daha.|Ещё одну штуку.
+sadece|только|Sadece nakit.|Только наличные.
+başka|другой, ещё один|Başka yol var mı?|Есть другая дорога?
+
+Когда и где
+şimdi|сейчас|Şimdi açık mı?|Сейчас открыто?
+bugün|сегодня|Bugün kapalı.|Сегодня закрыто.
+yarın|завтра|Yarın görüşürüz.|Увидимся завтра.
+sonra|потом, через|On dakika sonra.|Через десять минут.
+önce|сначала, до|Önce ödeme.|Сначала оплата.
+zaman|время|Ne zaman açılıyor?|Когда открывается?
+burada|здесь|Burada yiyelim.|Давай поедим здесь.
+orada|там|Araba orada.|Машина там.
+yakın|близко|Buraya yakın mı?|Это близко отсюда?
+uzak|далеко|Çok uzak değil.|Не очень далеко.
+
+За столом
+su|вода|İki su, lütfen.|Две воды, пожалуйста.
+çay|чай|Çay var mı?|Есть чай?
+ekmek|хлеб|Biraz ekmek alabilir miyiz?|Можно немного хлеба?
+çorba|суп|Bugün hangi çorba var?|Какой сегодня суп?
+et|мясо|İçinde et var mı?|Внутри есть мясо?
+tavuk|курица|Tavuk mu, et mi?|Курица или красное мясо?
+acı|острый, горький|Bu çok acı mı?|Это очень острое?
+sıcak|горячий, тёплый|Sıcak su var mı?|Есть горячая вода?
+soğuk|холодный|Soğuk olmasın.|Пожалуйста, не холодное.
+hesap|счёт|Hesap, lütfen.|Счёт, пожалуйста.
+
+Сколько платить
+para|деньги|Bozuk para var mı?|Есть мелочь?
+fiyat|цена|Son fiyat bu mu?|Это окончательная цена?
+kadar|столько, до|Ne kadar?|Сколько стоит?
+ucuz|дешёвый|Daha ucuz bir oda var mı?|Есть номер дешевле?
+pahalı|дорогой по цене|Biraz pahalı.|Дороговато.
+ücretli|платный|Giriş ücretli mi?|Вход платный?
+ücretsiz|бесплатный|Otopark ücretsiz.|Парковка бесплатная.
+dahil|включено|Kahvaltı dahil mi?|Завтрак включён?
+toplam|всего, итого|Toplam üç yüz lira.|Всего 300 лир.
+nakit|наличные|Nakit mi, kart mı?|Наличными или картой?
+
+Вход и ночёвка
+açık|открыто|Gece açık mı?|Ночью открыто?
+kapalı|закрыто|Müze kapalı.|Музей закрыт.
+giriş|вход, въезд|Giriş nerede?|Где вход?
+çıkış|выход, выезд|Çıkış sağda.|Выход справа.
+boş|свободный, пустой|Bu masa boş mu?|Этот столик свободен?
+dolu|занято, заполнено|Otel dolu.|В отеле нет мест.
+oda|комната, номер|Oda kaç lira?|Сколько стоит номер?
+gece|ночь|Bir gece kalacağız.|Останемся на одну ночь.
+saat|час, часы|Saat kaçta?|Во сколько?
+tuvalet|туалет|Tuvalet ücretli mi?|Туалет платный?
+
+За рулём
+yol|дорога|Yol açık mı?|Дорога открыта?
+sağ|право, правый|Sağa dönün.|Поверните направо.
+sol|лево, левый|Sol tarafta.|С левой стороны.
+düz|прямо|Düz gidin.|Езжайте прямо.
+geri|назад|Biraz geri gelin.|Сдайте чуть назад.
+otogaz|автомобильный газ, LPG|Otogaz var mı?|Газ есть?
+otopark|парковка|Otopark nerede?|Где парковка?
+yasak|запрещено|Park yasak.|Парковаться запрещено.
+kar|снег|Kar yağıyor.|Идёт снег.
+buz|лёд|Yolda buz var.|На дороге лёд.
+
+Что делать
+gelmek|приходить, приезжать|Geliyoruz.|Мы уже идём.
+gitmek|идти, ехать|Sivas’a gidiyoruz.|Едем в Сивас.
+almak|брать, покупать|Bunu alalım.|Давайте возьмём это.
+vermek|давать|Fiş verir misiniz?|Дадите чек?
+istemek|хотеть|Su istiyorum.|Я хочу воды.
+beklemek|ждать|Biraz bekleyin.|Немного подождите.
+kalmak|оставаться|Burada kalabilir miyiz?|Можно здесь остаться?
+ödemek|платить|Nerede ödeyeceğiz?|Где будем платить?
+anlamak|понимать|Anlamadım.|Я не понял.
+bilmek|знать|Bilmiyorum.|Я не знаю.`.split('\n\n').map((block,index)=>{
+const [title,...rows]=block.split('\n')
+return {title,items:rows.map(row=>{const [tr,ru,example,translation]=row.split('|');return {tr,ru,example,translation,index}})}
+})
+const basics=stacks.flatMap(s=>s.items)
+basics.forEach((x,id)=>x.id=id)
+state.basicPass=state.basicPass||[]
+state.basicMiss=state.basicMiss||[]
+let basicIndex=Number.isInteger(state.basicIndex)?state.basicIndex:0,basicSearch=''
+function basicKnown(x){return state.basicPass.includes(x.tr)}
+function basicExample(x){return `<div class="phrase100 line"><div><b lang="tr">${x.example}</b><small>${x.translation}</small></div><button class="audio" aria-label="Слушать пример" onclick="playText(basics[${x.id}].example)">${icon(4)}</button></div>`}
+function basicList(i=basicIndex){
+basicIndex=i;basicSearch='';round=null
+if(i>=0){state.basicIndex=i;save()}
+main.innerHTML=`<section class="quick core100"><div class="line"><button class="green" onclick="fastHome()">К практике</button><b>Верно · ${state.basicPass.length} / 100</b></div>
+<h1>100 слов в дорогу</h1><p class="muted">Первые 50 для разговора, ещё 50 для поездки.</p>
+<select aria-label="Выбор десятки" onchange="basicList(Number(this.value))">${stacks.map((s,k)=>`<option value="${k}" ${i===k?'selected':''}>${k*10+1}–${k*10+10} · ${s.title} (${s.items.filter(basicKnown).length}/10)</option>`).join('')}<option value="-1" ${i===-1?'selected':''}>Первые 50 · разговор</option><option value="-2" ${i===-2?'selected':''}>Все 100 слов</option></select>
+<div class="tools"><button onclick="trainBasics('listen')">${icon(4)} На слух</button><button onclick="trainBasics('recall')">Вспомнить слово</button></div>
+${state.basicMiss.length?`<button class="green" onclick="trainBasics('errors')">Повторить ошибки · ${state.basicMiss.length}</button>`:''}
+<input type="search" placeholder="Поиск среди 100 слов" aria-label="Поиск среди 100 слов" oninput="basicSearch=this.value;basicRows()"><div id="basicRows"></div>
+${i>=0&&i<9?`<button class="primary" onclick="basicList(${i+1})">Дальше · ${stacks[i+1].title}</button>`:''}</section>`
+basicRows();scrollTo(0,0)
+}
+function basicPool(){return basicIndex===-1?basics.slice(0,50):basicIndex===-2?basics:stacks[basicIndex].items}
+function basicRows(){
+const q=norm(basicSearch)
+let rows=q?basics.filter(x=>norm([x.tr,x.ru,x.example,x.translation].join(' ')).includes(q)):basicPool()
+$('#basicRows').innerHTML=rows.map(x=>`<article><div class="line"><button class="word" onclick="playText(basics[${x.id}].tr)"><span><b lang="tr">${x.tr}</b> ${basicKnown(x)?'✓':''}<small>${x.ru}</small></span></button><button class="audio" aria-label="Слушать слово" onclick="playText(basics[${x.id}].tr)">${icon(4)}</button></div>${basicExample(x)}</article>`).join('')||'Попробуйте другое слово.'
+}
+function trainBasics(mode){
+const errors=mode==='errors',pool=errors?basics.filter(x=>state.basicMiss.includes(x.tr)):basicPool()
+const batch=errors?shuffle(pool):shuffle(pool).sort((a,b)=>Number(basicKnown(a))-Number(basicKnown(b))).slice(0,10)
+round={basic:mode,items:batch.map(x=>[x,...shuffle(stacks[x.index].items.filter(y=>y!==x)).slice(0,2)]),errors:[],pos:0}
+fastNext()
+}
+function basicTest(){
+const {pos,items,chosen,opts,x,reveal,basic}=round,recall=basic==='recall'
+main.innerHTML=`<section class="quick core100"><div class="line"><button class="green" onclick="basicList()">К словам</button><b>${pos+1} из ${items.length}</b></div>
+<p class="hint">${recall?'Как сказать по-турецки?':'Что значит это слово?'}</p>
+${recall?`<h1>${x.ru}</h1>`:`<div class="note"><div class="line"><button onclick="playText(round.x.tr)">${icon(4)} Повторить</button>${rateButton()}</div>${chosen||reveal?`<h2>${x.tr}</h2>`:'<button class="green" onclick="round.reveal=true;basicTest()">Показать слово</button>'}</div>`}
+${opts.map((o,j)=>`<button class="choice ${chosen?o===x?'good':chosen===o?'bad':'':''}" ${chosen?'disabled':''} onclick="basicPick(${j})">${chosen&&o===x?'✓ ':chosen===o?'× ':''}${recall?o.tr:o.ru}</button>`).join('')}
+${chosen?`<div class="note"><b>${x.tr} — ${x.ru}</b>${basicExample(x)}</div><button class="primary" onclick="round.pos++;fastNext()">${pos+1===items.length?'Итоги':'Дальше'}</button>`:''}</section>`
+}
+function basicPick(j){
+const q=round
+if(q.chosen)return
+q.chosen=q.opts[j]
+const good=q.x===q.chosen
+if(!good)q.errors.push(q.items[q.pos])
+for(const key of ['basicPass','basicMiss'])state[key]=state[key].filter(s=>s!==q.x.tr)
+state[good?'basicPass':'basicMiss'].push(q.x.tr)
+save();basicTest();if(q.basic==='recall')playText(q.x.tr)
+}
+
 $('#speedSlot').innerHTML=rateButton()
 start(state.lesson)
 fastHome()
 function openLink(){
 const id=location.hash.slice(1)
+if(id==='words'||id==='50'){basicList(id==='50'?-1:basicIndex);history.replaceState(null,'',location.pathname+location.search);return}
 if(id==='budget'||id==='signs'){id==='budget'?cheap():roadList();history.replaceState(null,'',location.pathname+location.search);return}
 if(id==='menu'){menuRender();history.replaceState(null,'',location.pathname+location.search);return}
 if(fastIDs.includes(id)){fastHome(fastIDs.indexOf(id));history.replaceState(null,'',location.pathname+location.search);return}

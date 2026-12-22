@@ -226,7 +226,27 @@ const groups=`Первые слова|На границе
 Въезд|Giriş|Girmek — входить. Сравните с çıkış.
 Объезд|Servis yolu|Yol — дорога. На ремонте трассы так обозначают временный путь.
 Платная дорога|Ücretli yol|То же ücretli, что и на платной парковке.
-Дорожные работы|Yol çalışması|Çalışmak — работать. Работают прямо на дороге.`.split('\n\n').map((s,i)=>{let [h,...rows]=s.split('\n'),[title,place]=h.split('|');return {title,place,items:rows.map(row=>{let [ru,tr,note]=row.split('|');return {ru,tr,i,note}})}})
+Дорожные работы|Yol çalışması|Çalışmak — работать. Работают прямо на дороге.
+
+Кухня Чёрного моря|Ризе, Трабзон и Орду
+Жареная хамса|Hamsi tava|Tava — сковорода. Представьте рыбу, уложенную на ней веером.
+Плов с хамсой|Hamsili pilav|Узнаёте -li? Hamsi — хамса, hamsili — с хамсой.
+Суп из листовой капусты|Karalahana çorbası|Kara — чёрный, lahana — капуста. Ищите в меню и раздельное написание kara lahana.
+Кукурузная каша с тягучим сыром и маслом|Muhlama|Можно встретить написание mıhlama. Если понравился kuymak, попробуйте и это блюдо.
+Слоёный десерт с заварным кремом|Laz böreği|Слово börek часто встречается у несладкой выпечки. А здесь под тестом прячется сладкий крем.
+Жареный фундук|Kavrulmuş fındık|Fındık напоминает «фундук». Kavrulmuş — обжаренный, çiğ — сырой.
+Чай из Ризе|Rize çayı|В названии çay появилась конечная ı. Похожий пример — elma çayı, яблочный чай.
+Можно полкило фундука из Орду?|Yarım kilo Ordu fındığı alabilir miyim?|Fındık превращается в fındığı. В середине слова ğ не произносится как русское «г».
+
+Как объяснить, где мы|На трассе
+По этой дороге мы доедем до Эрзурума?|Bu yoldan Erzurum’a gider miyiz?|По образцу Erzurum’a можно поставить Sivas’a или Kayseri’ye.
+Мы проехали нужный поворот.|Dönmemiz gereken kavşağı geçtik.|Kavşak — перекрёсток или развязка. Geçtik — мы проехали.
+Где можно развернуться?|Nereden geri dönebiliriz?|Geri — назад. Dönmek — возвращаться или поворачивать.
+На сколько времени здесь можно оставить машину?|Arabayı burada ne kadar süre bırakabiliriz?|Ne kadar süre — как долго. Для вопроса о цене достаточно ne kadar.
+Мы в десяти километрах от Сиваса.|Sivas’a on kilometre uzaklıktayız.|On — десять. Замените на beş для пяти или yirmi для двадцати.
+Машина сломалась на выезде из города.|Arabamız şehir çıkışında bozuldu.|Çıkış — выезд. Bozuldu — сломалась.
+У нас кончился бензин.|Benzinimiz bitti.|Bitti — закончилось. Для дизеля можно сказать Mazotumuz bitti.
+Могу отправить вам геолокацию.|Size konumumu gönderebilirim.|Konum — местоположение. Konumumu — моё местоположение как объект действия.`.split('\n\n').map((s,i)=>{let [h,...rows]=s.split('\n'),[title,place]=h.split('|');return {title,place,items:rows.map(row=>{let [ru,tr,note]=row.split('|');return {ru,tr,i,note}})}})
 const all=groups.flatMap(g=>g.items)
 
 const $=s=>document.querySelector(s),main=$('main'),modal=$('dialog')
@@ -261,9 +281,10 @@ $('nav').innerHTML=['Урок','Темы','Разговорник'].map((s,j)=>`
 ;[lesson,topics,book][i]();scrollTo(0,0)
 }
 function sound(x){return `<button class="audio" aria-label="Прослушать по-турецки" onclick="speak(${all.indexOf(x)})">${icon(4)}</button>`}
-function speak(i){
+function turkishVoice(){return window.speechSynthesis?.getVoices().find(v=>/^tr(-|_|$)/i.test(v.lang))}
+function speak(i,slow=false){
 function fail(){let el=$('#toast');el.hidden=false;el.textContent='Не удалось воспроизвести. Проверьте турецкий голос в настройках устройства.';clearTimeout(timer);timer=setTimeout(()=>el.hidden=true,4000)}
-try{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(all[i].tr);u.lang='tr-TR';u.rate=.84;let v=speechSynthesis.getVoices().find(v=>/^tr/i.test(v.lang));if(v)u.voice=v;u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))fail()};speechSynthesis.speak(u)}catch{fail()}
+try{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(all[i].tr);u.lang='tr-TR';u.rate=slow ? .62 : .84;let v=turkishVoice();if(v)u.voice=v;u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))fail()};speechSynthesis.speak(u)}catch{fail()}
 }
 const tips={'Tuvalet':'Tuvalet напоминает «туалет». Nerede значит «где».','Gece':'Gece — ночь. Представьте ночь, когда гаснут все гаджеты.','Sis':'В тумане всё СИЗое. Sis — туман.','Yol':'ЁЛки вдоль дороги. Yol — дорога.','Çay':'Ç читается как «ч». Çay — чай.','İki':'İki — два. Две чашки чая — iki çay.','Kar':'КАРкает ворона на снегу. Kar — снег.','Bir':'Bir — один. На одну порцию одна БИРка.','Kartla':'Kart — карта. Окончание -la подсказывает, чем платите.','Sağa':'Sağ — правая сторона. Sağa — направо.','Sola':'Sol — левая сторона. Sola — налево.','Depoyu':'Depo — бак. Представьте заправку рядом с депо.','Motorin':'Motorin — дизельное топливо. Benzin — бензин.','Elli':'Elli — пятьдесят. Представьте Элли с купюрой в 50 лир.','Boş':'Boş — пустой, свободный. Oda — комната.','Yüz':'Yüz — сто. İki yüz — две сотни.','Su':'Su — вода. Представьте, что от жары во рту СУхо.'}
 function tip(x){return x.note||Object.entries(tips).find(([w])=>x.tr.toLocaleLowerCase('tr').split(/[^a-zçğıöşü]+/).includes(w.toLocaleLowerCase('tr')))?.[1]}
@@ -289,7 +310,7 @@ save();lesson();if(!q.rev)speak(all.indexOf(q.x))
 let button=$('.primary');if(button.getBoundingClientRect().bottom>innerHeight-84)button.scrollIntoView({block:'center'})
 }
 function advance(){if(!quiz.pick)return;quiz.pos++;next();view(0)}
-function match(i){return !filter||(filter===1?i===2||i>=10&&i<16:i===1||i===6||i===7||i>=16)}
+function match(i){return !filter||(filter===1?i===2||i>=10&&i<16||i===22:i===1||i===6||i===7||i>=16&&i!==22)}
 function filters(){return '<div class="filters">'+['Все','Еда','Машина'].map((s,i)=>`<button aria-pressed="${filter===i}" onclick="filter=${i};search='';view(tab)">${s}</button>`).join('')+'</div>'}
 function topics(){
 main.innerHTML='<h1>Темы</h1><p class="muted">Звёзды показывают, сколько фраз вы вспомнили.</p>'+(state.errors.length?'<button class="primary" onclick="start(0,true)">Повторить ошибки · '+state.errors.length+'</button>':'')+filters()+reading()+ '<div class="grid">'+groups.map((g,i)=>!match(i)?'':`<button class="tile" onclick="start(${i})"><div>${g.title}<small>${g.place}</small></div><strong>${g.items.filter(x=>state.known.includes(x.tr)).length} / ${g.items.length}</strong></button>`).join('')+'</div>'
@@ -302,7 +323,7 @@ function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f
 function results(){
 $('#results').innerHTML=all.map((x,i)=>match(x.i)&&norm(x.ru+' '+x.tr+' '+groups[x.i].title).includes(norm(search))?`<div class="tile"><button class="word" onclick="show(${i})">${x.tr}<small>${x.ru}</small></button>${sound(x)}</div>`:'').join('')||'Попробуйте другое слово.'
 }
-function show(i){let x=all[i];modal.innerHTML=`<div class="line">${sound(x)}<button onclick="modal.close()">Закрыть</button></div><h1>${x.tr}</h1><p>${x.ru}</p>${tip(x)?'<div class="note">'+tip(x)+'</div>':''}`;modal.showModal()}
+function show(i){let x=all[i];document.body.append($('#toast'));modal.innerHTML=`<div class="line">${sound(x)}<button class="green" onclick="speak(${i},true)">Медленнее</button><button onclick="modal.close()">Закрыть</button></div><h1>${x.tr}</h1><p>${x.ru}</p>${tip(x)?'<div class="note">'+tip(x)+'</div>':''}<p class="muted" style="margin-top:16px" id="voiceName"></p>`;modal.showModal();modal.append($('#toast'));voiceLabel()}
 const scenes=[
 [1,'В пекарне','PEYNİRLİ PİDE','Какую начинку вы получите?','Сыр','Фарш','Картофель','Peynir — сыр. Суффикс -li означает «с». Для сравнения, kıymalı — с фаршем.'],
 [1,'В кофейне','SADE TÜRK KAHVESİ','Что принесут к столику?','Кофе без сахара','Сладкий кофе','Кофе с молоком','Sade — без добавок. Если нужен сладкий кофе, попросите şekerli.'],
@@ -331,6 +352,12 @@ const [kind,place,label,question,answer,,,note]=deck[idx],picked=selected>=0
 main.innerHTML=`<div class="sceneBox"><div class="line"><button class="green" onclick="view(1)">К темам</button><small>${idx+1} из ${deck.length}</small></div><h2>${place}</h2><div lang="tr" class="sign ${kind===1?'menu':''}">${label}</div><p>${question}</p>${choices.map((s,j)=>`<button onclick="chooseRead(${j})" class="choice ${picked?s===answer?'good':selected===j?'bad':'':''}" ${picked?'disabled':''}>${picked&&s===answer?'✓ ':selected===j?'× ':''}${s}</button>`).join('')}${picked?`<div class="note" role="status"><b>${choices[selected]===answer?'Верно!':'Разберём фразу'}</b><br>${note}</div><button class="primary" onclick="idx++;readNext()">${idx+1===deck.length?'Итоги':'Дальше'}</button>`:''}</div>`
 }
 
+if(typeof window!=='undefined')modal.addEventListener('close',()=>document.body.append($('#toast')))
+function voiceLabel(){
+let el=$('#voiceName')
+if(el)el.textContent='Голос · '+(turkishVoice()?.name||'по выбору браузера (tr-TR)')
+}
+if(typeof window!=='undefined')window.speechSynthesis?.addEventListener?.('voiceschanged',voiceLabel)
 start(state.lesson)
 function openLink(){
 const id=location.hash.slice(1)

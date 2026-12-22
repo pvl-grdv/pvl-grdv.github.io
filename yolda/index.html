@@ -507,7 +507,6 @@ let out=[]
 for(let [re,e] of rules)if(re.test(t)&&!out.includes(e))out.push(e)
 return out.slice(0,3).join(' ')
 }
-function lpContext(){const cards=[["Hazır yemek lokantası","Где выбрать готовые блюда у витрины?","Локантасы с готовой едой. Спросите Bugün ne var? — Что сегодня есть?"],["Yarım porsiyon","Как попросить половину порции?","Yarım porsiyon, lütfen. Слово yarım означает половину. Наличие уточните."],["Ana yemekler","Что искать здесь?","Основные блюда. Çorba — суп, meze — небольшая закуска."],["Zeytinyağlı","Как обычно готовят эти блюда?","С оливковым маслом. Часто это овощи, иногда подают холодными."],["Meze","Это большая порция?","Обычно небольшая закуска, горячая или холодная. Размер уточните."],["Yaprak sarma","Что внутри?","Виноградные листья с начинкой, часто рис и зелень. Бывает мясная версия."],["Piyaz","Что это за салат?","Салат из белой фасоли. Добавки зависят от региона."],["Muhlama","Что попробовать на Чёрном море?","Кукурузная мука, масло и сыр. Название и рецепт могут различаться по месту."],["Hamsi","Какая это рыба?","Анчоусы. На черноморском побережье их жарят, готовят с рисом и добавляют в хлеб."],["Testi kebabı","Как готовят каппадокийское блюдо?","Мясо или курица томятся в глиняном горшочке. Состав уточните."],["Servis ücreti","Что проверить в счёте?","Плату за обслуживание. Спросите Servis ücreti var mı? — Есть плата за обслуживание?"]];return '<details class="why"><summary>Lonely Planet · как читать меню в Турции</summary><p class="muted">По мотивам Turkey, 15-е издание (2017), стр. PDF 49–50. Рецепты и названия могут различаться.</p>'+cards.map(([tr,q,a])=>`<div style="padding:14px 0;border-top:1px solid #8885"><b lang="tr">${travelEmoji(tr)} ${tr}</b><p>${q}</p><details><summary>Проверить себя</summary><p>${a}</p></details></div>`).join('')+'</details>'}
 function realReading(food){
 const items=food?[
 ["Kuru Fasulye Menü","Что обычно подают к фасоли в этом меню?","У Esnaf Lokantası в Анталье в наборе фасоль, рис дня, сезонный салат, маринованные огурцы и половина хлеба. Состав набора уточняйте."],
@@ -840,9 +839,15 @@ susam|кунжут
 tahin|тахини
 şeker|сахар
 ızgara|гриль
-çorba|суп`.split('\n').map(r=>r.split('|'))
+çorba|суп
+Везде|Закуски|Piyaz|Салат из белой фасоли|Белая фасоль, лук, зелень, заправка. Варианты различаются.
+Везде|Закуски|Zeytinyağlı|Овощи с оливковым маслом|Группа блюд, часто овощи с оливковым маслом.
+Везде|Закуски|Meze|Небольшая закуска|Горячие или холодные закуски. Состав уточните.
+Чёрное море|Рыба|Hamsi|Анчоусы|Мелкая рыба. Бывает жареной, с рисом или в хлебе.`.split('\n').map(r=>r.split('|'))
 const foodAsk=[['İçinde ne var?','Что внутри?'],['Acı mı?','Это острое?'],['Çocuk için acısız olabilir mi?','Можно для ребёнка без острого?'],['Dana eti mi, kuzu eti mi?','Говядина или баранина?'],['Et suyu veya tavuk suyu var mı?','Есть мясной или куриный бульон?'],['Sarımsaksız ve soğansız olabilir mi?','Можно без чеснока и лука?'],['İçinde kuruyemiş var mı?','Есть орехи или семечки?'],['Yer fıstığı var mı?','Есть арахис?'],['İçinde susam veya tahin var mı?','Есть кунжут или тахини?'],['Kılçığı var mı?','В рыбе есть косточки?']]
 const foodMap=new Map(dishes.map(d=>[norm(d.tr),d.ingredients]))
+const lpNotes=new Map([["mercimek corbasi","Çorba — суп. Уточните, есть ли мясной бульон."],["yaprak sarma","Sarma — завёрнутое. Спросите Etli mi? — С мясом?"],["piyaz","Салат из фасоли часто подают к köfte."],["zeytinyagli","Zeytinyağı — оливковое масло. Часто так называют овощные блюда."],["meze","Небольшая закуска. Спросите, что входит в порцию."],["muhlama","На Чёрном море встречается также название kuymak. Рецепты различаются."],["hamsi","На черноморском побережье анчоусы жарят, готовят с рисом и в хлебе."],["testi kebabi","Testi — глиняный кувшин. В Каппадокии блюдо готовят в глиняном сосуде."]].map(([k,v])=>[menuNorm(k),v]))
+function lpNote(t){return lpNotes.get(menuNorm(t))||''}
 function foodNote(x){return foodMap.has(norm(x.tr))?'<small class="foodNote">'+foodMap.get(norm(x.tr))+'</small>':''}
 let menuQ='',region='',kind='',menuPool=[]
 function menuNorm(s){return norm(s).replace(/ё/g,'е').replace(/хамсу|хамсы/g,'хамса').replace(/фисташки|фисташек/g,'фисташ').replace(/орехи|орехов/g,'орех').replace(/курица|курицы|курицу/g,'куриц')}
@@ -850,7 +855,7 @@ function menuRender(){
 const options=(key,v)=>[...new Set(dishes.map(d=>d[key]))].map(c=>`<option ${c===v?'selected':''}>${c}</option>`).join('')
 main.innerHTML=`<section class="foodIndex"><div class="line"><button class="green" onclick="fastHome(0)">К кафе</button><button class="green" onclick="openFood(-1)">Спросить о составе</button></div>
 <h1>Что в меню?</h1><p class="muted">Основные ингредиенты по типичным рецептам. Точный состав уточните на месте.</p>
-${realReading(true)}${lpContext()}<input id="dishSearch" type="search" aria-label="Блюдо или ингредиент" placeholder="Например, tantuni, суп или сыр" oninput="menuQ=this.value;listFood()">
+${realReading(true)}<input id="dishSearch" type="search" aria-label="Блюдо или ингредиент" placeholder="Например, tantuni, суп или сыр" oninput="menuQ=this.value;listFood()">
 <div class="line"><select aria-label="Место" onchange="region=this.value;listFood()"><option value="">Весь маршрут</option><option value="local" ${region==='local'?'selected':''}>Только местные</option>${options('region',region)}</select><select aria-label="Категория" onchange="kind=this.value;listFood()"><option value="">Все категории</option>${options('cat',kind)}</select></div>
 <div class="line"><b id="howMany"></b><button class="green" onclick="menuQ=kind=region='';menuRender()">Сбросить</button><button class="green" id="trainDish" onclick="trainFood()">На слух</button></div><div id="foodList"></div></section>`
 $('#dishSearch').value=menuQ;listFood();scrollTo(0,0)
@@ -863,11 +868,11 @@ return (!region||(region==='local'?d.region!=='Везде':d.region===region))&&
 })
 $('#howMany').textContent='В меню · '+menuPool.length
 $('#trainDish').hidden=menuPool.length<3
-$('#foodList').innerHTML=menuPool.map(d=>`<article><div class="line"><button onclick="openFood(${d.id})" class="dishName"><small>${d.region==='Везде'?d.cat:d.region+' · '+d.cat}</small><span lang="tr">${travelEmoji(d.tr)} ${d.tr}</span></button><button class="audio" onclick="playText(dishes[${d.id}].tr)" aria-label="Слушать ${d.tr}">${icon(4)}</button></div><b>${d.ru}</b><p>${d.ingredients}</p></article>`).join('')||'<p>Совпадений нет. Попробуйте часть названия или сбросьте фильтры.</p>'
+$('#foodList').innerHTML=menuPool.map(d=>`<article><div class="line"><button onclick="openFood(${d.id})" class="dishName"><small>${d.region==='Везде'?d.cat:d.region+' · '+d.cat}</small><span lang="tr">${travelEmoji(d.tr)} ${d.tr}</span></button><button class="audio" onclick="playText(dishes[${d.id}].tr)" aria-label="Слушать ${d.tr}">${icon(4)}</button></div><b>${d.ru}</b><p>${d.ingredients}</p>${lpNote(d.tr)?`<small class="muted">📖 ${lpNote(d.tr)}</small>`:""}</article>`).join('')||'<p>Совпадений нет. Попробуйте часть названия или сбросьте фильтры.</p>'
 }
 function openFood(id){
 const d=dishes[id];document.body.append($('#toast'))
-modal.innerHTML=`<div class="line"><b>Состав</b>${rateButton()}<button class="green" onclick="modal.close()">Закрыть</button></div>${d?`<h2>${travelEmoji(d.tr)} ${d.tr}</h2><b>${d.ru}</b><p>${d.ingredients}</p>`:''}${foodAsk.map(([tr,ru],i)=>`<div class="qrow line"><button class="word" onclick="playText(foodAsk[${i}][0])"><span>${tr}<small>${ru}</small></span></button><button class="audio" aria-label="Слушать" onclick="playText(foodAsk[${i}][0])">${icon(4)}</button></div>`).join('')}`
+modal.innerHTML=`<div class="line"><b>Состав</b>${rateButton()}<button class="green" onclick="modal.close()">Закрыть</button></div>${d?`<h2>${travelEmoji(d.tr)} ${d.tr}</h2><b>${d.ru}</b><p>${d.ingredients}</p>${lpNote(d.tr)?`<p>📖 ${lpNote(d.tr)}</p>`:""}`:''}${foodAsk.map(([tr,ru],i)=>`<div class="qrow line"><button class="word" onclick="playText(foodAsk[${i}][0])"><span>${tr}<small>${ru}</small></span></button><button class="audio" aria-label="Слушать" onclick="playText(foodAsk[${i}][0])">${icon(4)}</button></div>`).join('')}`
 modal.showModal();modal.append($('#toast'));modal.scrollTop=0
 }
 function trainFood(){
@@ -925,7 +930,7 @@ main.innerHTML=`<div class="quick"><div class="line"><button class="green" oncli
 ${round.road?`<div class="signTest">${signPic(x)}</div>`:`<div class="note"><div class="line"><button onclick="playText(round.x.tr)">${icon(4)} Повторить</button>${rateButton()}</div>
 ${chosen||reveal?`<h2 lang="tr">${memoryEmoji(x.tr)} ${x.tr}</h2>`:'<button class="green" onclick="round.reveal=true;drawFast()">Показать текст</button>'}</div>`}
 ${opts.map((a,j)=>`<button class="choice ${chosen?a===x?'good':a===chosen?'bad':'':''}" ${chosen?'disabled':''} onclick="fastPick(${j})">${chosen&&a===x?'✓ ':chosen===a?'× ':''}${a.ru}</button>`).join('')}
-${chosen?`<h2>${memoryEmoji(x.tr)} ${chosen===x?'Верно!':'Ответ · '+x.ru}</h2>${round.road?'<div class="note"><b>'+travelEmoji(x.tr)+' '+x.tr+'</b><br>'+x.why+'</div>':round.food?'<div class="note"><b>'+travelEmoji(x.tr)+' '+x.ru+'</b><br>'+x.ingredients+'</div>':x.reply?replyBlock(x,lines[fast].indexOf(x)):''}<button class="primary" onclick="round.pos++;fastNext()">${pos+1===items.length?'Итоги':'Дальше'}</button>`:''}</div>`
+${chosen?`<h2>${memoryEmoji(x.tr)} ${chosen===x?'Верно!':'Ответ · '+x.ru}</h2>${round.road?'<div class="note"><b>'+travelEmoji(x.tr)+' '+x.tr+'</b><br>'+x.why+'</div>':round.food?'<div class="note"><b>'+travelEmoji(x.tr)+' '+x.ru+'</b><br>'+x.ingredients+(lpNote(x.tr)?'<p>📖 '+lpNote(x.tr)+'</p>':'')+'</div>':x.reply?replyBlock(x,lines[fast].indexOf(x)):''}<button class="primary" onclick="round.pos++;fastNext()">${pos+1===items.length?'Итоги':'Дальше'}</button>`:''}</div>`
 }
 function fastPick(j){if(round.chosen)return;round.chosen=round.opts[j];if(round.chosen!==round.x)round.errors.push(round.items[round.pos]);drawFast()}
 

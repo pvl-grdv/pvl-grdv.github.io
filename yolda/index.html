@@ -285,21 +285,50 @@ $('nav').innerHTML=['Практика','Темы','Разговорник'].map(
 ;[lesson,topics,book][i]();scrollTo(0,0)
 }
 function sound(x){return `<button class="audio" aria-label="Прослушать по-турецки" onclick="speak(${all.indexOf(x)})">${icon(4)}</button>`}
-function voicesTR(){return typeof window==='undefined'?[]:(window.speechSynthesis?.getVoices()||[]).filter(v=>/^tr(-|_|$)/i.test(v.lang))}
-function turkishVoice(){const a=voicesTR();return a.find(v=>v.voiceURI===state.speaker)||a.find(v=>v.localService)||a[0]}
+function voicesTR(){
+const voices=window.speechSynthesis?.getVoices()||[]
+return voices.filter(v=>/^tr(?:[-_]|$)/i.test(v.lang)||/\b(?:Cem|Yelda)\b/i.test(v.name)&&!v.lang)
+}
+function voiceRows(){
+const seen=new Map()
+return voicesTR().map(v=>{
+ const base=JSON.stringify([v.voiceURI,v.name,v.lang,v.localService])
+ const n=seen.get(base)||0
+ seen.set(base,n+1)
+ const uri=String(v.voiceURI||'')
+ const level=/premium/i.test(uri)?'Premium':/enhanced/i.test(uri)?'Enhanced':/compact/i.test(uri)?'Compact':''
+ const label=v.name+(level&&!v.name.toLowerCase().includes(level.toLowerCase())?' · '+level:'')+(v.localService?' · на устройстве':'')
+ return {v,key:base+':'+n,label}
+}).map((r,i,rows)=>{
+ const same=rows.filter(a=>a.label===r.label)
+ return {...r,label:r.label+(same.length>1?' · '+(same.indexOf(r)+1):'')}
+})
+}
+function selectedRow(rows){
+ if(!state.speaker)return
+ return rows.find(r=>r.key===state.speaker)||rows.find(r=>r.v.voiceURI===state.speaker)
+}
+function turkishVoice(){return selectedRow(voiceRows())?.v}
 function speed(){return state.rate>=.5&&state.rate<=1.25?Number(state.rate):1}
 function speedLabel(){return String(speed()).replace('.',',')+'×'}
 function rateButton(){return '<button class="speedKey" aria-label="Темп и голос" onclick="settings()">'+icon(4)+' <span class="rateValue">'+speedLabel()+'</span></button>'}
 let lastPhrase=''
+window.addEventListener('pageshow',updateVoices)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateVoices()})
 function updateVoices(){
 const sel=$('#speakers')
 if(!sel)return
-sel.replaceChildren(new Option('Автоматически',''))
-for(let v of voicesTR())sel.add(new Option(v.name+(v.localService?' · на устройстве':''),v.voiceURI))
-sel.value=voicesTR().some(v=>v.voiceURI===state.speaker)?state.speaker:''
-const name=turkishVoice()?.name
-$('#voiceHint').textContent=name?'Сейчас выбран голос '+name:'Браузер сам выберет голос для tr-TR. Если слышите другой язык, проверьте настройки устройства.'
+const rows=voiceRows(),current=selectedRow(rows)
+sel.replaceChildren(new Option('Выбор браузера · tr-TR',''))
+for(let r of rows)sel.add(new Option(r.label,r.key))
+sel.value=current?.key||''
+const cem=rows.some(({v})=>/cem/i.test(v.name+' '+v.voiceURI))
+$('#voiceHint').textContent=(current?'Выбран '+current.label+'. ':'Голос выбирает браузер. ')+(cem?'Cem доступен в списке.':rows.length?'Браузер не показывает Cem. Выбор голоса в iOS может отличаться.':'Список пока пуст. Обновите его после загрузки голоса.')
+const details=$('#voiceData')
+if(details)details.textContent=rows.map(r=>r.label+' · '+r.v.lang+' · '+r.v.voiceURI).join('\n')||'Нет голосов tr-TR'
+voiceLabel()
 }
+function chooseVoice(key){state.speaker=key;save();updateVoices();previewVoice()}
 function changeRate(n){
 state.rate=Number(n);save()
 document.querySelectorAll('.rateValue').forEach(e=>e.textContent=speedLabel())
@@ -312,9 +341,9 @@ box.innerHTML=`<div class="line"><h2>Озвучка</h2><button class="green" on
 <div class="line"><label for="tempo">Скорость</label><b class="rateValue">${speedLabel()}</b></div>
 <input type="range" min="0.5" max="1.25" step="0.05" id="tempo" value="${speed()}" oninput="changeRate(this.value)">
 <div class="line">${[.6,.8,1,1.2].map(n=>`<button class="speedKey" onclick="changeRate(${n});previewVoice()">${String(n).replace('.',',')}×</button>`).join('')}</div>
-<label for="speakers">Турецкий голос</label><select id="speakers" onchange="state.speaker=this.value;save();updateVoices();previewVoice()"></select><p id="voiceHint" class="muted"></p>
+<label for="speakers">Турецкий голос</label><select id="speakers" onchange="chooseVoice(this.value)"></select><p id="voiceHint" class="muted"></p><button class="green" onclick="updateVoices()">Обновить список</button><details class="why"><summary>Какие голоса видит браузер?</summary><div id="voiceData" style="white-space:pre-wrap;overflow-wrap:anywhere"></div></details>
 <button class="primary" onclick="previewVoice()">${icon(4)} ${lastPhrase?'Повторить фразу':'Послушать пример'}</button><p class="muted">Настройки сохраняются в этом браузере.</p>
-<details class="why"><summary>Как скачать голос на iPhone?</summary>По Wi-Fi откройте «Настройки» → «Универсальный доступ» → «Чтение вслух» или «Устный контент» → «Голоса» → «Турецкий». Загрузите улучшенный вариант, если он есть. Перезапустите Safari и проверьте этот список. Браузеру могут быть доступны не все системные голоса. Перед выездом проверьте звук в авиарежиме.</details>`
+<details class="why"><summary>Как скачать голос на iPhone?</summary>По Wi-Fi откройте «Настройки» → «Универсальный доступ» → «Чтение вслух» или «Устный контент» → «Голоса» → «Турецкий». Загрузите улучшенный вариант, если он есть. Перезапустите Safari и проверьте этот список. Браузеру могут быть доступны не все системные голоса. Если Cem отсутствует, попробуйте «Выбор браузера». Это не гарантирует Cem. Перед выездом проверьте звук в авиарежиме.</details>`
 box.showModal();updateVoices()
 }
 function previewVoice(){playText(lastPhrase||'Merhaba! İki çay, lütfen.')}

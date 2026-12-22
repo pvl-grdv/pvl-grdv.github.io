@@ -374,8 +374,8 @@ let el=$('#voiceName')
 if(el)el.textContent='Голос · '+(turkishVoice()?.name||'по выбору браузера (tr-TR)')
 }
 if(typeof window!=='undefined')window.speechSynthesis?.addEventListener?.('voiceschanged',voiceLabel)
-const fastNames=['🍽️ В кафе','⛽ На АЗС','🔢 Числа','💬 На каждый день']
-const fastIDs=['cafe','fuel','numbers','everyday']
+const fastNames=['🍽️ В кафе','⛽ Газ / LPG','🔢 Числа','💬 Бытовые фразы','🎟️ Музей','🅿️ Парковка']
+const fastIDs=['cafe','fuel','numbers','everyday','museum','parking']
 const lines=`Kaç kişisiniz?|Сколько вас человек?|Üç kişiyiz.|Нас трое.
 Ne alırsınız?|Что будете?|İki çorba, lütfen.|Два супа, пожалуйста.
 Burada mı, paket mi?|Здесь или с собой?|Burada, lütfen.|Здесь, пожалуйста.
@@ -389,7 +389,7 @@ Ekmek ister misiniz?|Хотите хлеба?|Evet, lütfen.|Да, пожалу�
 Çay ister misiniz?|Хотите чаю?|Olur, teşekkürler.|Давайте, спасибо.
 Hesap birlikte mi?|Счёт общий?|Evet, birlikte.|Да, вместе.
 
-Benzin mi, motorin mi?|Бензин или дизель?|Benzin, lütfen.|Бензин, пожалуйста.
+Ne alalım?|Что заправляем?|Otogaz, lütfen.|Газ, пожалуйста.
 Ne kadarlık?|На какую сумму?|Bin liralık, lütfen.|На 1000 лир, пожалуйста.
 Depoyu dolduralım mı?|Залить полный бак?|Evet, doldurun lütfen.|Да, полный, пожалуйста.
 Plaka nedir?|Какой номер машины?|İşte burada.|Вот он.
@@ -430,6 +430,56 @@ function sayNum(n){
 }
 const nums=[0,1,2,3,4,5,6,7,8,9,10,11,12,15,20,25,30,40,50,60,70,80,90,95,100,150,200,250,500,1000,1500,2000]
 lines.splice(2,0,nums.map(n=>({tr:sayNum(n),ru:String(n)})))
+const asks=[
+[['Menüyü alabilir miyiz?','Можно меню?'],['Acısız olsun, lütfen.','Без острого, пожалуйста.'],['Hesabı alabilir miyiz?','Счёт, пожалуйста.']],
+[['Otogaz var mı?','У вас есть газ (LPG)?'],['Otogaz, lütfen.','Газ, пожалуйста.'],['Otogazı doldurur musunuz?','Заправьте полный баллон LPG, пожалуйста.'],['Otogaz pompası nerede?','Где газовая колонка?'],['Beş yüz liralık otogaz, lütfen.','Газа на 500 лир, пожалуйста.'],['Litresi ne kadar?','Сколько за литр?'],['Benzin değil, otogaz.','Газ, не бензин.']],
+[],[],
+[['Müzeye giriş ücretli mi?','Вход в музей платный?'],['Giriş ücretsiz mi?','Вход бесплатный?'],['Çocuklar için de ücretli mi?','Для детей тоже платно?'],['Kızım yedi yaşında. Bilet gerekiyor mu?','Дочке семь лет. Нужен билет?'],['İki yetişkin, bir çocuk. Toplam ne kadar?','Двое взрослых и ребёнок. Сколько всего?'],['Bugün açık mı?','Сегодня открыто?'],['Son giriş saat kaçta?','Во сколько последний вход?']],
+[['Otopark ücretli mi?','Парковка платная?'],['Buraya ücretsiz park edebilir miyiz?','Здесь можно припарковаться бесплатно?'],['Saatlik mi, günlük mü?','Оплата за час или за день?'],['İki saat için ne kadar?','Сколько за два часа?'],['Nerede ödeme yapıyoruz?','Где платить?'],['Gece de açık mı?','Ночью тоже открыто?'],['Otogazlı araçlar girebilir mi?','Сюда можно на машине с ГБО?']]
+]
+const parseRows=s=>s.split('\n').map(row=>{let [tr,ru,reply,meaning]=row.split('|');return {tr,ru,reply,meaning}})
+lines[1].splice(1,0,...parseRows(`Otogaz var.|Газ есть.|Doldurun, lütfen.|Заправьте до полного, пожалуйста.
+Otogaz yok.|Газа нет.|En yakın otogaz istasyonu nerede?|Где ближайшая газовая заправка?
+Otogaz pompası arızalı.|Газовая колонка неисправна.|Başka bir pompa var mı?|Есть другая колонка?
+Otogaz diğer tarafta.|Газ на другой стороне.|Şurada mı?|Вон там?
+Sadece benzin ve motorin var.|Есть только бензин и дизель.|Teşekkürler.|Спасибо.`))
+lines.push(parseRows(`Giriş ücretli.|Вход платный.
+Giriş ücretsiz.|Вход бесплатный.
+Çocuklar için ücretsiz.|Для детей бесплатно.
+Yedi yaş altı ücretsiz.|Бесплатно детям младше семи лет.
+Yedi yaş ve altı ücretsiz.|До семи лет включительно бесплатно.
+Kişi başı iki yüz lira.|По 200 лир с человека.
+Toplam beş yüz lira.|Всего 500 лир.
+Müze kartı geçerli.|Музейную карту принимают.
+Bilet gişesi sağda.|Билетная касса справа.
+Bugün kapalı.|Сегодня закрыто.
+Pazartesi günleri kapalı.|По понедельникам закрыто.
+Son giriş saat dörtte.|Последний вход в четыре.
+Biletler tükendi.|Билеты закончились.`),parseRows(`Ücretli otopark.|Платная парковка.
+Ücretsiz otopark.|Бесплатная парковка.
+İlk on beş dakika ücretsiz.|Первые 15 минут бесплатно.
+Saati elli lira.|50 лир за час.
+Günlük yüz lira.|100 лир за день.
+Araç başına yüz lira.|100 лир с машины.
+Ödeme çıkışta.|Оплата при выезде.
+Ödeme girişte.|Оплата при въезде.
+Sadece nakit.|Только наличные.
+Otopark dolu.|Свободных мест нет.
+Park yasak.|Парковка запрещена.
+Otogazlı araçlar giremez.|Машинам с ГБО въезд запрещён.
+Sadece müşteriler için.|Только для клиентов.
+Müze ücretsiz, otopark ücretli.|Музей бесплатный, парковка платная.`))
+function handy(i){
+const help=['','<b>LPG = Otogaz</b> · benzin — бензин, motorin — дизель.','','','<b>Ücretli</b> — платно · <b>ücretsiz</b> — бесплатно.<br>Giriş — вход, kişi başı — с человека.','<b>Ücretli</b> — платно · <b>ücretsiz</b> — бесплатно.<br>Saatlik — за час, günlük — за день. На знаке LPG’li araçlar giremez — запрет въезда для машин с ГБО.'][i]
+return (help?'<div class="note">'+help+'</div>':'')+(asks[i].length?'<h2>Что сказать</h2>'+asks[i].map(([tr,ru],j)=>`<div class="qrow line"><button class="word" onclick="bigAsk(${i},${j})"><span>${tr}<small>${ru}</small></span></button><button class="audio" aria-label="Слушать вопрос" onclick="playText(asks[${i}][${j}][0])">${icon(4)}</button></div>`).join(''):'')
+}
+function bigAsk(i,j){
+let [tr,ru]=asks[i][j]
+document.body.append($('#toast'))
+modal.innerHTML=`<div class="line"><button class="audio" aria-label="Слушать" onclick="playText(asks[${i}][${j}][0])">${icon(4)}</button><button class="green" onclick="playText(asks[${i}][${j}][0],true)">Медленнее</button><button onclick="modal.close()">Закрыть</button></div><h1 lang="tr">${tr}</h1><p>${ru}</p>`
+modal.showModal();modal.append($('#toast'))
+}
+
 let fast=0,round
 function playText(t,slow=false){speak(-1,slow,t)}
 function fastHome(i=fast){
@@ -439,13 +489,13 @@ main.innerHTML=`<div class="quick"><div class="line"><h1>Турецкий в д�
 <div class="quicktabs">${fastNames.map((s,k)=>`<button aria-pressed="${i===k}" onclick="fastHome(${k})">${s}</button>`).join('')}</div>
 <button class="primary" onclick="beginFast()">${icon(4)} На слух · 5 вопросов</button>
 ${i===2?`<h2>Сколько это?</h2><label for="num">Введите число от 0 до 9999</label><div class="line"><input type="text" inputmode="numeric" id="num" maxlength="4" value="250" oninput="numChange()"><button class="audio" aria-label="Послушать число" onclick="numChange(true)">${icon(4)}</button></div><p id="spelled" class="green">iki yüz elli</p>`:''}
-<h2>${['Что спросит официант','Что скажут на заправке','Числа под рукой','Короткие фразы'][i]}</h2>
-<p class="muted">${i<2?'Нажмите на вопрос, чтобы увидеть и послушать пример ответа.':'Нажмите на строку для озвучки.'}</p>
+${handy(i)}<h2>${['Что спросит официант','Что скажут на заправке','Числа под рукой','Короткие фразы','У кассы музея','На парковке'][i]}</h2>
+<p class="muted">${i>=4?'Цены, часы и возрастные ограничения приведены для тренировки.':i<2?'Нажмите на вопрос, чтобы увидеть и послушать пример ответа.':'Нажмите на строку для озвучки.'}</p>
 ${lines[i].map((x,j)=>`<div class="qrow"><div class="line"><button class="word" onclick="${x.reply?'toggleReply('+j+',this)':'playText(lines[fast]['+j+'].tr)'}" ${x.reply?'aria-expanded="false"':''}><span>${x.tr}<small>${x.ru}</small></span></button><button class="audio" aria-label="Слушать фразу" onclick="playText(lines[fast][${j}].tr)">${icon(4)}</button></div>${x.reply?`<div id="r${j}" hidden>${replyBlock(x,j)}</div>`:''}</div>`).join('')}</div>`
 scrollTo(0,0)
 }
 function toggleReply(j,b){let el=$('#r'+j);el.hidden=!el.hidden;b.setAttribute('aria-expanded',String(!el.hidden))}
-function replyBlock(x,j){return `<div class="note line"><div><small>Пример ответа</small><br><b>${x.reply}</b><br>${x.meaning}</div><button class="audio" aria-label="Слушать ответ" onclick="playText(lines[fast][${j}].reply)">${icon(4)}</button></div>${fast===1&&j===0?'<button class="green" onclick="playText(&quot;Motorin, lütfen.&quot;)">🔊 Motorin, lütfen. · Дизель, пожалуйста.</button>':''}`}
+function replyBlock(x,j){return `<div class="note line"><div><small>Пример ответа</small><br><b>${x.reply}</b><br>${x.meaning}</div><button class="audio" aria-label="Слушать ответ" onclick="playText(lines[fast][${j}].reply)">${icon(4)}</button></div>`}
 function numChange(play=false){let s=$('#num').value,valid=/^\d{1,4}$/.test(s);$('#spelled').textContent=valid?sayNum(Number(s)):'Введите от одной до четырёх цифр';if(play&&valid)playText(sayNum(Number(s)))}
 function numberQuestions(){
 return [[1,2,3,4,5,6,7,8,9],[10,15,20,25,30,35,40,50],[50,55,65,75,85,95],[100,150,200,250,350,450,550,750,850],[1000,1100,1200,1500,1750,2000,2500]].map((a,k)=>{
@@ -453,9 +503,17 @@ const units=[' numara',' litre',' lira',' lira',' lira'],ru=['-я колонка
 return shuffle(a).slice(0,3).map(n=>({tr:sayNum(n)+units[k],ru:n+ru[k]}))
 })
 }
+function quickSamples(pool){
+const anchor=fast===1?pool.slice(0,6):fast>=4?pool.slice(0,2):[]
+const focus=shuffle(anchor).slice(0,2)
+return shuffle([...focus,...shuffle(pool.filter(x=>!focus.includes(x))).slice(0,5-focus.length)]).map(x=>{
+let others=shuffle(pool.filter(a=>a!==x))
+if(fast>=4&&pool.indexOf(x)<2)others=[pool[1-pool.indexOf(x)],...others.filter(a=>pool.indexOf(a)>1)]
+return [x,...others.slice(0,2)]})
+}
 function beginFast(){
 let pool=lines[fast]
-round={pos:0,items:fast===2?numberQuestions():shuffle(pool).slice(0,5).map(x=>[x,...shuffle(pool.filter(a=>a!==x)).slice(0,2)]),errors:[]}
+round={pos:0,items:fast===2?numberQuestions():quickSamples(pool),errors:[]}
 fastNext()
 }
 function fastNext(){

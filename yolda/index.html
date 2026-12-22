@@ -3,6 +3,8 @@
 *{box-sizing:border-box}body{margin:0;background:#f7f8f2;color:#153f40;font:16px/1.4 system-ui,sans-serif}button,input{font:inherit;color:inherit}button{cursor:pointer;border:none;background:none;font-weight:650;padding:0;min-height:44px;touch-action:manipulation}button:active{transform:translateY(2px)}header,nav,.line,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}header,main{max-width:1000px;margin:auto;padding:20px 24px}header{padding-top:max(18px,env(safe-area-inset-top))}b.logo{font-size:30px;letter-spacing:-1.6px;color:#09776a;font-weight:950}svg{width:22px;height:22px;vertical-align:middle;flex:none}.logo svg{width:36px;height:36px;margin-right:6px}nav{gap:24px}nav button{display:flex;align-items:center;gap:7px;color:#5f7170;font-size:15px}nav .on,.green{color:#007768}nav .on{box-shadow:0 3px #008778}.score{font-weight:800}.score svg{color:#e88a0d;fill:#ffc437}main{padding-top:clamp(18px,7vh,75px);padding-bottom:105px}.layout{display:grid;grid-template-columns:43% 1fr;gap:5%;align-items:center}img{display:block;width:100%;border-radius:24px}h1,h2,p{margin:0}h1{font-size:clamp(26px,3vw,34px);letter-spacing:-.8px;line-height:1.16}h2{margin:16px 0 6px;font-size:25px}small,.muted{color:#576e6c;font-size:14px}.context{margin:18px 0}.meter{display:flex;gap:5px;flex:1}.meter i{height:10px;background:#dce6df;border-radius:10px;flex:1}.meter .done{background:#00977c}.meter .now{background:#ffab52}.hint{color:#42706a;font-size:14px;font-weight:650;margin:22px 0 8px}.choice,.tile,input,dialog{border-radius:16px;background:white;border:2px solid #dbe4de;padding:14px 16px;width:100%;text-align:left}.choice,.tile{box-shadow:0 3px #dbe4de;margin-top:12px;display:flex;align-items:center;gap:12px}.choice{font-size:18px;min-height:60px}.choice span{font-size:14px;color:#57716f;border:1px solid #cad9d4;border-radius:8px;min-width:28px;padding:3px;text-align:center}.choice:disabled{opacity:1;cursor:default}.choice.good{background:#ddf6e8;border-color:#299874;box-shadow:0 3px #299874}.choice.bad{background:#ffe6dd;border-color:#dd7356;box-shadow:0 3px #dd7356}.primary{width:100%;background:#00796b;color:white;border-radius:15px;padding:14px;box-shadow:0 4px #00554c;margin-top:17px;font-size:18px}.primary:disabled{color:#627471;background:#e2e8e4;box-shadow:0 4px #ced9d4}.feedback{min-height:46px;margin-top:13px}.audio{background:#d7efe9;color:#007568;border-radius:50%;min-width:46px;min-height:46px}.tile{justify-content:space-between}.tile small{display:block;font-weight:450;margin-top:3px}.tile strong{white-space:nowrap}.grid{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px}input{margin-top:17px}.word{flex:1;text-align:left;overflow-wrap:anywhere;font-size:18px}.tile:has(.word){padding:10px 14px}dialog{max-width:min(92vw,510px);padding:24px;color:inherit}dialog::backdrop{background:#12363488}dialog h1{margin:25px 0;overflow-wrap:anywhere}#toast{position:fixed;top:10px;left:5%;width:90%;text-align:center;background:#143f43;color:white;border-radius:14px;padding:12px;z-index:9}button:focus-visible{outline:3px solid #f69234}
 @media(max-width:760px){header,main{padding:10px 18px;max-width:540px}main{padding-bottom:calc(96px + env(safe-area-inset-bottom));padding-top:4px}.layout,.grid{display:block}nav{position:fixed;bottom:0;left:0;right:0;z-index:3;background:white;border-top:1px solid #dee7df;padding:9px 0 calc(9px + env(safe-area-inset-bottom));gap:0}nav button{flex:1;flex-direction:column;font-size:13px;gap:4px}nav .on{box-shadow:none}img{height:clamp(100px,20svh,206px);object-fit:cover;border-radius:18px}.context{margin:8px 0 12px}.context h2{font-size:17px;margin:0}.context small{font-size:13px}.hint{margin:10px 0 4px}.choice{margin-top:10px;min-height:52px;padding:10px 12px;font-size:17px}.feedback{min-height:0;margin-top:10px}.primary{margin-top:9px;padding:12px}.logo svg{width:30px;height:30px}b.logo{font-size:26px}.tile{margin-top:10px}h1{font-size:25px}}
 @media(max-height:700px) and (max-width:760px){.layout img{display:none}.context{margin:0 0 6px}.choice{min-height:46px;padding:7px 10px}}
+.filters{display:flex;gap:8px;margin:14px 0 4px}.filters button{border:1px solid #c7d7d2;border-radius:24px;padding:0 18px;font-size:15px}.filters [aria-pressed=true]{background:#006f60;color:white}.note{background:#edf6ed;padding:14px;border-radius:12px;margin-top:14px}.scene{background:#163f40;color:white;display:flex;align-items:center;text-align:left;justify-content:space-between;width:100%;border-radius:16px;padding:16px;margin:16px 0 6px;gap:12px}.scene small{display:block;color:#c4e6e0;font-weight:450}.scene b{color:#ffe2ae}.sign{background:#154f72;padding:14px;border-radius:8px;color:white;font-size:22px;font-weight:750;letter-spacing:1px;text-align:center;margin:14px 0;border:3px solid white;outline:2px solid #154f72}.menu{background:#fcf1d8;color:#68391d;outline-color:#bd9558;font-family:Georgia,serif}.sceneBox{max-width:540px;margin:auto}.sceneBox h2{font-size:21px}.sceneBox p{margin:12px 0}.sceneBox .choice{font-size:16px}.sceneBox .primary{margin-top:16px}
+@media(max-width:760px){.feedback{font-size:15px}.filters button{flex:1;padding:0 10px}.context h2{font-size:16px}.context button{flex:none;font-size:14px}}
 </style>
 <header><b class="logo"></b><nav></nav><span class="score"></span></header><main></main><dialog></dialog><div hidden id="toast" role="status"></div>
 <script>
@@ -104,7 +106,127 @@ const groups=`Первые слова|На границе
 У ребёнка температура.|Çocuğumun ateşi var.
 У меня здесь болит.|Buram ağrıyor.
 Произошла авария.|Kaza oldu.
-Можете показать на карте?|Haritada gösterebilir misiniz?`.split('\n\n').map((s,i)=>{let [h,...rows]=s.split('\n'),[title,place]=h.split('|');return {title,place,items:rows.map(row=>{let [ru,tr]=row.split('|');return {ru,tr,i}})}})
+Можете показать на карте?|Haritada gösterebilir misiniz?
+
+Завтрак|Кафе у моря
+Завтрак|Kahvaltı|Примерно «кахвалты». Последняя ı звучит близко к «ы».
+Завтрак с набором закусок на общем столе|Serpme kahvaltı|Представьте весь стол, усыпанный маленькими блюдцами.
+Яичница с помидорами и перцем|Menemen|МЕНю для МЕНя начинается с менемена.
+Варёное яйцо|Haşlanmış yumurta|Yumurta — яйцо. Две буквы ş шипят, как кипящая вода.
+Сыр|Peynir|Примерно «пейнир». «ПЕЙ чай и ешь сыр».
+Оливки|Zeytin|Zeytin — оливка, zeytinyağı — оливковое масло.
+Мёд|Bal|На БАЛу медведь угощает всех мёдом.
+Густые сливки (каймак)|Kaymak|Bal kaymak в меню — мёд с каймаком.
+
+Что в меню|Локанта
+Суп|Çorba|Примерно «чорба». Ç звучит как «ч».
+Курица|Tavuk|Представьте курицу на ТАбурете, которая клюёт лУК.
+Баранина (ягнятина)|Kuzu eti|КУЗя кормит ягнёнка. Et — мясо.
+Говядина (молодая)|Dana eti|Dana — телёнок. Сравните с kuzu eti.
+Рыба|Balık|Вспомните рыбный балык. Буква ı звучит близко к «ы».
+Котлетки из фарша|Köfte|КОФТу забрызгали соком от котлеты. Для ö округлите губы, произнося «э».
+Рисовый гарнир|Pirinç pilavı|Pirinç — рис. Bulgur pilavı готовят из булгура.
+Овощное блюдо|Sebze yemeği|Sebze — овощи. Yemek — еда или блюдо.
+
+Попробовать в пути|От Чёрного моря до Мерсина
+Хамса|Hamsi|Почти как «хамса», только на конце «и».
+Кукурузный хлеб|Mısır ekmeği|Mısır — кукуруза, ekmek — хлеб.
+Горячее блюдо из кукурузной муки, масла и сыра|Kuymak|Представьте тянущийся за ложкой сыр. Не путайте с kaymak, сливками.
+Открытая лепёшка с сыром|Peynirli pide|Peynir — сыр, -li значит «с».
+Турецкие пельмешки с йогуртом|Yoğurtlu mantı|Знакомые манты, только крошечные. Yoğurtlu — с йогуртом.
+Кебаб в глиняном горшке|Testi kebabı|Testi — кувшин. Представьте, как официант разбивает его у стола.
+Тантуни из говядины в лаваше|Et tantuni dürüm|Dürüm — свёрток. Если хочется курицы, ищите tavuk tantuni.
+Морковная сладость с орехами|Cezerye|Примерно «джезерьé». C без хвостика читается как «дж».
+
+Состав и вкус|У витрины
+Что внутри?|İçinde ne var?|İç — внутри, ne — что, var — есть.
+Здесь есть мясо?|İçinde et var mı?|Et — мясо. Var mı? превращает «есть» в вопрос.
+Без лука, пожалуйста.|Soğansız olsun, lütfen.|Soğan — лук. Окончание -sız убирает его из заказа.
+Можно без чеснока?|Sarımsaksız olabilir mi?|Sarımsak — чеснок. Снова -sız, как в soğansız.
+Не добавляйте острый перец, пожалуйста.|Lütfen acı biber koymayın.|Biber — перец. Acı biber — острый перец.
+Соус отдельно, пожалуйста.|Sos ayrı olsun, lütfen.|Ayrı — отдельно. Представьте соус в отдельной миске.
+Есть блюдо без мяса?|Etsiz yemek var mı?|Et — мясо, etsiz — без мяса, etli — с мясом.
+Можно попробовать?|Tadına bakabilir miyim?|Tat — вкус. Дословно вы просите взглянуть на вкус.
+
+Заказываем на троих|За столом
+Есть столик на троих?|Üç kişilik masa var mı?|Üç — три, kişi — человек, masa — стол.
+Одну порцию на двоих, пожалуйста.|İki kişi için bir porsiyon, lütfen.|İki kişi — два человека. Bir porsiyon — одна порция.
+Можно полпорции?|Yarım porsiyon alabilir miyiz?|Yarım — половина. Так же просят полкило.
+Можно ещё одну тарелку?|Bir tabak daha alabilir miyiz?|Tabak — тарелка. Daha — ещё.
+Сколько ждать?|Ne kadar bekleyeceğiz?|Beklemek — ждать. Ne kadar — сколько.
+Можно завернуть остатки с собой?|Kalanları paket yapabilir misiniz?|Paket — пакет. Kalanlar — то, что осталось.
+Здесь или с собой?|Burada mı, paket mi?|Burada — здесь. Два mı или mi обозначают выбор.
+Это за счёт заведения.|Bu bizim ikramımız.|İkram — угощение. Bizim — наше.
+
+Напитки и десерты|Перерыв в дороге
+Негазированная вода|Durgun su|Durgun — спокойный. Вода без пузырьков.
+Минеральная вода с газом|Gazlı maden suyu|Gazlı — с газом. Maden suyu — минеральная вода.
+Айран|Ayran|Знакомое слово. Ayran обычно подают холодным.
+Некрепкий чай|Açık çay|Açık — светлый. Представьте чай, сквозь который видно блюдце.
+Крепкий чай|Demli çay|Dem — заварка. Demli — хорошо заваренный.
+Турецкий кофе без сахара|Sade Türk kahvesi|Sade — простой. При заказе кофе означает «без сахара».
+Турецкий кофе со средним количеством сахара|Orta şekerli Türk kahvesi|Orta — середина. Şeker — сахар.
+Рисовый пудинг|Sütlaç|Süt — молоко. На конце ç, как «ч».
+
+На колонке|АЗС
+Бензин 95 без свинца|Kurşunsuz 95 oktan benzin|Kurşun — свинец, -suz — без. 95 читается doksan beş.
+Дизель (на колонке)|Mazot|Другое название дизтоплива — motorin.
+На тысячу лир, пожалуйста.|Bin liralık, lütfen.|Bin — тысяча. Liralık указывает сумму.
+Двадцать литров, пожалуйста.|Yirmi litre, lütfen.|Yirmi — двадцать. Litre узнаётся на слух.
+Номер машины?|Plakanız nedir?|Plaka — номерной знак. Представьте табличку на бампере.
+На какой колонке?|Hangi pompada?|Pompa — насос. Hangi — какой.
+Где платить?|Ödemeyi nerede yapacağım?|Ödeme — оплата. Nerede — где.
+Можно чек?|Fişi alabilir miyim?|Fiş звучит как «фиш». Представьте чек в форме рыбки.
+
+Шиномонтаж|У мастера
+Где ближайший шиномонтаж?|En yakın lastikçi nerede?|Lastik — шина. Lastikçi — мастер по шинам.
+Правое переднее колесо спускает.|Sağ ön lastik hava kaçırıyor.|Sağ — справа, ön — спереди. Hava — воздух.
+Левое заднее колесо проколото.|Sol arka lastik patladı.|Sol — слева, arka — сзади.
+В шине гвоздь.|Lastikte çivi var.|Çivi звучит как «чиви». Представьте гвоздь, торчащий из киви.
+Шину можно починить?|Lastik tamir edilebilir mi?|Tamir — ремонт. То же слово на вывеске мастерской.
+Запасное колесо в багажнике.|Stepne bagajda.|Stepne — запаска. Bagaj звучит как «багаж».
+Можете подкачать шины?|Lastiklere hava basabilir misiniz?|Hava — воздух, basmak — нажимать или нагнетать.
+Сколько стоит балансировка?|Balans ayarı ne kadar?|Balans — баланс, ayar — настройка.
+
+Что сломалось|В автосервисе
+Аккумулятор разрядился.|Akü bitti.|Akü напоминает начало слова «аккумулятор». Bitti — кончился.
+Можете помочь прикурить машину?|Akü takviyesi yapabilir misiniz?|Takviye — подкрепление. Здесь нужна помощь аккумулятору.
+Горит индикатор неисправности двигателя.|Motor arıza lambası yanıyor.|Arıza — неисправность, lamba — лампа.
+Мотор перегревается.|Motor hararet yapıyor.|Hararet — жар. Представьте стрелку температуры в красной зоне.
+Из машины течёт масло.|Arabadan yağ sızıyor.|Yağ — масло. Sızıyor — просачивается.
+При торможении слышен шум.|Frene basınca ses geliyor.|Fren — тормоз, ses — звук.
+Руль вибрирует.|Direksiyon titriyor.|Direksiyon — руль. Titriyor — дрожит.
+Не работают дворники.|Silecekler çalışmıyor.|Silmek — вытирать. Silecek — стеклоочиститель.
+
+Ремонт и цена|Приёмка машины
+Где ближайший автосервис?|En yakın oto servis nerede?|Oto servis звучит почти как «автосервис».
+Можете посмотреть машину сегодня?|Bugün arabaya bakabilir misiniz?|Bugün — сегодня. Bakmak — смотреть.
+Сначала скажите цену, пожалуйста.|Önce fiyatı söyleyin, lütfen.|Önce — сначала, fiyat — цена.
+Сколько стоит работа?|İşçilik ücreti ne kadar?|İş — работа. İşçilik в счёте означает работу мастера.
+Запчасти входят в цену?|Yedek parçalar fiyata dahil mi?|Parça — деталь. Dahil mi? — включено?
+Есть эта деталь в наличии?|Bu parça stokta var mı?|Stok — запас. Stokta — на складе.
+Когда машина будет готова?|Araba ne zaman hazır olur?|Hazır — готово. Ne zaman — когда.
+Не начинайте ремонт без моего согласия.|Onayım olmadan tamire başlamayın.|Onay — одобрение. Olmadan — без.
+
+Зимнее снаряжение|Перед перевалом
+Зимние шины|Kış lastiği|Kış звучит примерно как «кыш». Зимой кричим летним шинам «кыш»!
+Цепи противоскольжения|Kar zinciri|Kar — снег. Zincir — цепь.
+Продаёте цепи для колёс?|Kar zinciri satıyor musunuz?|Satmak — продавать. Сравните с satın almak — покупать.
+Подойдут ли эти цепи к моим шинам?|Bu zincirler lastiklerime uyar mı?|Uyar mı? — подойдёт ли?
+Зимняя жидкость для омывателя|Antifrizli cam suyu|Cam — стекло, su — вода. Antifrizli — с антифризом.
+До скольких градусов мороза рассчитана?|Eksi kaç dereceye kadar dayanır?|Eksi — минус, derece — градус.
+Лобовое стекло обледенело.|Ön cam buz tuttu.|Buz — лёд. Ön cam — переднее стекло.
+Печка не работает.|Kalorifer çalışmıyor.|Kalorifer греет и в машине, и в гостинице.
+
+Вывески у дороги|Парковка и трасса
+Платная парковка|Ücretli otopark|Ücret — плата. Увидели -li — платить придётся.
+Бесплатная парковка|Ücretsiz otopark|Сравните ücretli и ücretsiz. Окончание -siz убирает плату.
+Парковка запрещена|Park etmek yasaktır|Yasak — запрет. Посмотрите, что написано перед ним.
+Выезд|Çıkış|Примерно «чыкыш». Çıkmak — выходить.
+Въезд|Giriş|Girmek — входить. Сравните с çıkış.
+Объезд|Servis yolu|Yol — дорога. На ремонте трассы так обозначают временный путь.
+Платная дорога|Ücretli yol|То же ücretli, что и на платной парковке.
+Дорожные работы|Yol çalışması|Çalışmak — работать. Работают прямо на дороге.`.split('\n\n').map((s,i)=>{let [h,...rows]=s.split('\n'),[title,place]=h.split('|');return {title,place,items:rows.map(row=>{let [ru,tr,note]=row.split('|');return {ru,tr,i,note}})}})
 const all=groups.flatMap(g=>g.items)
 
 const $=s=>document.querySelector(s),main=$('main'),modal=$('dialog')
@@ -117,6 +239,7 @@ const icon=n=>'<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke
 '<circle cx="12" cy="12" r="11" fill="#ff6743" stroke="none"/><path stroke="white" d="m5 14 4-5 3 4 3-6 4 7"/>'
 ][n]+'</svg>'
 $('.logo').innerHTML=icon(5)+'Yolda'
+let filter=0
 let state={known:[],errors:[],lesson:0},tab=0,quiz,search='',timer
 try{Object.assign(state,JSON.parse(localStorage.yolda1))}catch{}
 function save(){try{localStorage.yolda1=JSON.stringify(state)}catch{}$('.score').innerHTML=icon(3)+' '+state.known.length+' / '+all.length}
@@ -130,7 +253,7 @@ save();next();view(0)
 }
 function next(){
 let q=quiz,x=q.items[q.pos];if(!x)return
-q.x=x;q.rev=q.pos%2===1;q.opts=shuffle([x,...shuffle(groups[x.i].items.filter(a=>a!==x)).slice(0,2)]);q.pick=null;q.tip=false
+q.x=x;q.rev=q.pos%2===1||x.i===21;q.opts=shuffle([x,...shuffle(groups[x.i].items.filter(a=>a!==x)).slice(0,2)]);q.pick=null;q.tip=false
 }
 function view(i){
 tab=i
@@ -143,12 +266,13 @@ function fail(){let el=$('#toast');el.hidden=false;el.textContent='Не удал
 try{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(all[i].tr);u.lang='tr-TR';u.rate=.84;let v=speechSynthesis.getVoices().find(v=>/^tr/i.test(v.lang));if(v)u.voice=v;u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))fail()};speechSynthesis.speak(u)}catch{fail()}
 }
 const tips={'Tuvalet':'Tuvalet напоминает «туалет». Nerede значит «где».','Gece':'Gece — ночь. Представьте ночь, когда гаснут все гаджеты.','Sis':'В тумане всё СИЗое. Sis — туман.','Yol':'ЁЛки вдоль дороги. Yol — дорога.','Çay':'Ç читается как «ч». Çay — чай.','İki':'İki — два. Две чашки чая — iki çay.','Kar':'КАРкает ворона на снегу. Kar — снег.','Bir':'Bir — один. На одну порцию одна БИРка.','Kartla':'Kart — карта. Окончание -la подсказывает, чем платите.','Sağa':'Sağ — правая сторона. Sağa — направо.','Sola':'Sol — левая сторона. Sola — налево.','Depoyu':'Depo — бак. Представьте заправку рядом с депо.','Motorin':'Motorin — дизельное топливо. Benzin — бензин.','Elli':'Elli — пятьдесят. Представьте Элли с купюрой в 50 лир.','Boş':'Boş — пустой, свободный. Oda — комната.','Yüz':'Yüz — сто. İki yüz — две сотни.','Su':'Su — вода. Представьте, что от жары во рту СУхо.'}
-function tip(x){return Object.entries(tips).find(([w])=>x.tr.toLocaleLowerCase('tr').split(/[^a-zçğıöşü]+/).includes(w.toLocaleLowerCase('tr')))?.[1]}
+function tip(x){return x.note||Object.entries(tips).find(([w])=>x.tr.toLocaleLowerCase('tr').split(/[^a-zçğıöşü]+/).includes(w.toLocaleLowerCase('tr')))?.[1]}
+function nextTopic(i){for(let j=1;j<=groups.length;j++){let k=(i+j)%groups.length;if(match(k))return k}}
 function lesson(){
 let {i,items,pos,right,repeat,x,rev,opts,pick}=quiz,n=items.length,g=groups[repeat?x.i:i],done=pos===n,ok=pick===x
-main.innerHTML=`<section class="layout"><div><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzAwIiBmaWxsPSIjZmZmNmRmIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0ic2t5IiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiM3MmQ2ZGYiLz48c3RvcCBvZmZzZXQ9Ii44IiBzdG9wLWNvbG9yPSIjZmZlN2FiIi8+PC9saW5lYXJHcmFkaWVudD4KPGcgaWQ9ImJhbGwiPgo8cGF0aCBmaWxsPSIjNjk0MjMzIiBkPSJNLTE5IDYxbDcgMjloMjRsNy0yOWgtNGwtNiAyNEgtOWwtNy0yNCIvPjxyZWN0IHg9Ii0xNCIgeT0iODIiIHdpZHRoPSIyOCIgaGVpZ2h0PSIxOSIgcng9IjQiIGZpbGw9IiM5YTU2MzgiLz4KPHBhdGggZmlsbD0iI2ZmNTczZCIgZD0iTS0xOCA3MEMtMzEgNDYtNzUgMjItNzUtMjNhNzUgNzIgMCAwMTE1MCAwQzc1IDIyIDMxIDQ2IDE4IDcwWiIvPgo8cGF0aCBkPSJNMC05NUMtNTgtOTItNjUtMjktMzcgMTlMLTEyIDcwSDEyTDM3IDE5QzY1LTI5IDU4LTkyIDAtOTUiLz4KPHBhdGggZmlsbD0iI2ZmNjg0NiIgZD0iTTAtOTVRLTM3LTgyLTQgNzBINFEzNy04MiAwLTk1Ii8+CjxwYXRoIGZpbGw9IiNiYTM4MzMiIG9wYWNpdHk9Ii4yMiIgZD0iTS03My04US0yMCA0NSA3NC0xMUM3MSAyMSAzMSA0OSAxOCA3MEgtMThRLTY4IDE5LTczLTgiLz4KPHJlY3QgeD0iLTIxIiB5PSI2NCIgd2lkdGg9IjQyIiBoZWlnaHQ9IjkiIHJ4PSI0IiBmaWxsPSIjYWM0MjMyIi8+PC9nPgo8ZyBpZD0icm9jayI+PHBhdGggZmlsbD0iI2RmODU1NSIgZD0iTS01MSAwUS0xNS04My0xNC0xMjBIMTFRMTYtNjIgNTEgMCIvPjxwYXRoIGZpbGw9IiNmZmNhODUiIGQ9Ik0tNTEgMFEtMTUtODMtMTQtMTIwSDNMLTE4IDAiLz48cGF0aCBmaWxsPSIjYjg2NTQ4IiBkPSJNLTI4LTExMEwtNC0xNTFRMS0xNTkgNS0xNTFMMjktMTEwUTE2LTEwMy0yOC0xMTAiLz48cGF0aCBmaWxsPSIjODA0MjM4IiBkPSJNLTctNjJ2LTEwYTUgNSAwIDAxMTAgMHYxMHpNNi0zN3YtOWE0IDQgMCAwMTggMHY5eiIvPjwvZz4KPC9kZWZzPgo8cGF0aCBmaWxsPSJ1cmwoI3NreSkiIGQ9Ik0wIDBoNjAwdjMwMEgweiIvPjxjaXJjbGUgY3g9IjQyNyIgY3k9IjExNCIgcj0iNTkiIGZpbGw9IiNmZmY0YjYiLz4KPHBhdGggZD0iTS0xMCA4M3EyNC0yNyA1MS0xNiAyMS00OCA2MSAwIDMxLTYgNDQgMTZNMzAyIDU2cTEyLTE5IDMwLTEyIDIzLTM2IDQ5IDEgMjUtMiAzMiAxMU00NzUgMTA5cTE0LTE5IDM2LTE1IDIyLTQyIDU5LTUgMjktNiA1MSAyMCIvPgo8cGF0aCBmaWxsPSIjZWJhNzdhIiBkPSJNMCAxNDBsNjEgMTkgNzgtMzggMTA4IDYyIDQwLTE1IDQwIDkgODctNDQgMzEgNyAyNS0xMSAxMzAgNTVWMzAwSDAiLz4KPHBhdGggZmlsbD0iI2M5Nzk1OSIgZD0iTTAgMTcxbDkyLTE0IDE0MyA1OSA1NS0yNyA0NiA5IDcyLTI0IDcwIDE5IDEyMi0yNnYxMzNIMCIvPgo8dXNlIGhyZWY9IiNiYWxsIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOTcgMTA1KSBzY2FsZSguOTEpIi8+PHVzZSBocmVmPSIjYmFsbCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzIzIDExMikgc2NhbGUoLjMyKSIvPjx1c2UgaHJlZj0iI2JhbGwiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUyMyA1MSkgc2NhbGUoLjI1KSIvPgo8dXNlIGhyZWY9IiNyb2NrIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOCAyNTcpIHNjYWxlKDEuMTcpIi8+PHVzZSBocmVmPSIjcm9jayIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODggMjU5KSBzY2FsZSguODMpIi8+PHVzZSBocmVmPSIjcm9jayIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTMwIDI2NSkgc2NhbGUoLjU4KSIvPjx1c2UgaHJlZj0iI3JvY2siIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ3MCAyNjQpIHNjYWxlKC43NykiLz48dXNlIGhyZWY9IiNyb2NrIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1MzcgMjYyKSBzY2FsZSgxLjEyKSIvPjx1c2UgaHJlZj0iI3JvY2siIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU4OSAyNjYpIHNjYWxlKC45MykiLz4KPHBhdGggZmlsbD0iIzI4N2U3NSIgZD0iTTAgMjEyUTgxIDE5OCAyMjUgMjU4UTQ0NSAyNjggNjAwIDIwOFYzMDBIMCIvPjxwYXRoIGZpbGw9IiMxNDU2NTYiIGQ9Ik0wIDI2MHEzMi00MSA2OC0xNSAzNC0yNiA3NCA4IDEwNiAyOCAzMDcgMCAzMy00NSA3My0xNiA0Mi0yOSA3OCA0djU5SDAiLz4KPHBhdGggZmlsbD0iI2ZmYmM2NSIgZD0iTTcwIDMwMHEyMzItNDMgNDcyIDAiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjY3IDE5Mykgcm90YXRlKC0zIDgwIDYwKSIgc3Ryb2tlPSIjMTQzZjQzIiBzdHJva2Utd2lkdGg9IjQiPgo8cmVjdCB4PSIyOCIgeT0iLTEwIiB3aWR0aD0iNjciIGhlaWdodD0iMTciIHJ4PSI2IiBmaWxsPSIjY2I3MDQ0Ii8+PHBhdGggZD0iTTQyLTEwdjE3bTM5LTE3djE3Ii8+CjxwYXRoIGQ9Ik0wIDY5VjEyUTAgMSAxMiAxSDEyMlExMzIgMSAxMzYgMTFMMTUwIDM5UTE1NSA0MyAxNTUgNjlaIi8+PHBhdGggZmlsbD0iI2ZmNjI0MSIgZD0iTTAgNDFIMTUzVjcySDBaIi8+CjxwYXRoIGZpbGw9IiMzMjczN2EiIGQ9Ik0xMiAxNEg0OVYzNEgxMlpNNjEgMTRIOTZWMzRINjFaTTExMCAxNEgxMzRMMTQ0IDM0SDExMFoiLz4KPHJlY3QgeD0iLTQiIHk9IjY1IiB3aWR0aD0iMTYzIiBoZWlnaHQ9IjkiIHJ4PSI0Ii8+PGNpcmNsZSBjeD0iMzEiIGN5PSI3MiIgcj0iMTMiIHN0cm9rZS13aWR0aD0iOSIvPjxjaXJjbGUgY3g9IjEyMiIgY3k9IjcyIiByPSIxMyIgc3Ryb2tlLXdpZHRoPSI5Ii8+PHBhdGggZD0iTTEwOCA0MXYyMm03LTE0aDEwIi8+PC9nPjwvc3ZnPgo=" alt=""><div class="context line"><div><h2>${repeat?'Повтор ошибок':g.title}</h2><small>${g.place}</small></div><button class="green" onclick="view(1)">Сменить тему</button></div></div><div id="task"></div></section>`
+main.innerHTML=`<section class="layout"><div><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgMzAwIiBmaWxsPSIjZmZmNmRmIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0ic2t5IiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiM3MmQ2ZGYiLz48c3RvcCBvZmZzZXQ9Ii44IiBzdG9wLWNvbG9yPSIjZmZlN2FiIi8+PC9saW5lYXJHcmFkaWVudD4KPGcgaWQ9ImJhbGwiPgo8cGF0aCBmaWxsPSIjNjk0MjMzIiBkPSJNLTE5IDYxbDcgMjloMjRsNy0yOWgtNGwtNiAyNEgtOWwtNy0yNCIvPjxyZWN0IHg9Ii0xNCIgeT0iODIiIHdpZHRoPSIyOCIgaGVpZ2h0PSIxOSIgcng9IjQiIGZpbGw9IiM5YTU2MzgiLz4KPHBhdGggZmlsbD0iI2ZmNTczZCIgZD0iTS0xOCA3MEMtMzEgNDYtNzUgMjItNzUtMjNhNzUgNzIgMCAwMTE1MCAwQzc1IDIyIDMxIDQ2IDE4IDcwWiIvPgo8cGF0aCBkPSJNMC05NUMtNTgtOTItNjUtMjktMzcgMTlMLTEyIDcwSDEyTDM3IDE5QzY1LTI5IDU4LTkyIDAtOTUiLz4KPHBhdGggZmlsbD0iI2ZmNjg0NiIgZD0iTTAtOTVRLTM3LTgyLTQgNzBINFEzNy04MiAwLTk1Ii8+CjxwYXRoIGZpbGw9IiNiYTM4MzMiIG9wYWNpdHk9Ii4yMiIgZD0iTS03My04US0yMCA0NSA3NC0xMUM3MSAyMSAzMSA0OSAxOCA3MEgtMThRLTY4IDE5LTczLTgiLz4KPHJlY3QgeD0iLTIxIiB5PSI2NCIgd2lkdGg9IjQyIiBoZWlnaHQ9IjkiIHJ4PSI0IiBmaWxsPSIjYWM0MjMyIi8+PC9nPgo8ZyBpZD0icm9jayI+PHBhdGggZmlsbD0iI2RmODU1NSIgZD0iTS01MSAwUS0xNS04My0xNC0xMjBIMTFRMTYtNjIgNTEgMCIvPjxwYXRoIGZpbGw9IiNmZmNhODUiIGQ9Ik0tNTEgMFEtMTUtODMtMTQtMTIwSDNMLTE4IDAiLz48cGF0aCBmaWxsPSIjYjg2NTQ4IiBkPSJNLTI4LTExMEwtNC0xNTFRMS0xNTkgNS0xNTFMMjktMTEwUTE2LTEwMy0yOC0xMTAiLz48cGF0aCBmaWxsPSIjODA0MjM4IiBkPSJNLTctNjJ2LTEwYTUgNSAwIDAxMTAgMHYxMHpNNi0zN3YtOWE0IDQgMCAwMTggMHY5eiIvPjwvZz4KPC9kZWZzPgo8cGF0aCBmaWxsPSJ1cmwoI3NreSkiIGQ9Ik0wIDBoNjAwdjMwMEgweiIvPjxjaXJjbGUgY3g9IjQyNyIgY3k9IjExNCIgcj0iNTkiIGZpbGw9IiNmZmY0YjYiLz4KPHBhdGggZD0iTS0xMCA4M3EyNC0yNyA1MS0xNiAyMS00OCA2MSAwIDMxLTYgNDQgMTZNMzAyIDU2cTEyLTE5IDMwLTEyIDIzLTM2IDQ5IDEgMjUtMiAzMiAxMU00NzUgMTA5cTE0LTE5IDM2LTE1IDIyLTQyIDU5LTUgMjktNiA1MSAyMCIvPgo8cGF0aCBmaWxsPSIjZWJhNzdhIiBkPSJNMCAxNDBsNjEgMTkgNzgtMzggMTA4IDYyIDQwLTE1IDQwIDkgODctNDQgMzEgNyAyNS0xMSAxMzAgNTVWMzAwSDAiLz4KPHBhdGggZmlsbD0iI2M5Nzk1OSIgZD0iTTAgMTcxbDkyLTE0IDE0MyA1OSA1NS0yNyA0NiA5IDcyLTI0IDcwIDE5IDEyMi0yNnYxMzNIMCIvPgo8dXNlIGhyZWY9IiNiYWxsIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOTcgMTA1KSBzY2FsZSguOTEpIi8+PHVzZSBocmVmPSIjYmFsbCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzIzIDExMikgc2NhbGUoLjMyKSIvPjx1c2UgaHJlZj0iI2JhbGwiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUyMyA1MSkgc2NhbGUoLjI1KSIvPgo8dXNlIGhyZWY9IiNyb2NrIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOCAyNTcpIHNjYWxlKDEuMTcpIi8+PHVzZSBocmVmPSIjcm9jayIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODggMjU5KSBzY2FsZSguODMpIi8+PHVzZSBocmVmPSIjcm9jayIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTMwIDI2NSkgc2NhbGUoLjU4KSIvPjx1c2UgaHJlZj0iI3JvY2siIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ3MCAyNjQpIHNjYWxlKC43NykiLz48dXNlIGhyZWY9IiNyb2NrIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1MzcgMjYyKSBzY2FsZSgxLjEyKSIvPjx1c2UgaHJlZj0iI3JvY2siIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU4OSAyNjYpIHNjYWxlKC45MykiLz4KPHBhdGggZmlsbD0iIzI4N2U3NSIgZD0iTTAgMjEyUTgxIDE5OCAyMjUgMjU4UTQ0NSAyNjggNjAwIDIwOFYzMDBIMCIvPjxwYXRoIGZpbGw9IiMxNDU2NTYiIGQ9Ik0wIDI2MHEzMi00MSA2OC0xNSAzNC0yNiA3NCA4IDEwNiAyOCAzMDcgMCAzMy00NSA3My0xNiA0Mi0yOSA3OCA0djU5SDAiLz4KPHBhdGggZmlsbD0iI2ZmYmM2NSIgZD0iTTcwIDMwMHEyMzItNDMgNDcyIDAiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjY3IDE5Mykgcm90YXRlKC0zIDgwIDYwKSIgc3Ryb2tlPSIjMTQzZjQzIiBzdHJva2Utd2lkdGg9IjQiPgo8cmVjdCB4PSIyOCIgeT0iLTEwIiB3aWR0aD0iNjciIGhlaWdodD0iMTciIHJ4PSI2IiBmaWxsPSIjY2I3MDQ0Ii8+PHBhdGggZD0iTTQyLTEwdjE3bTM5LTE3djE3Ii8+CjxwYXRoIGQ9Ik0wIDY5VjEyUTAgMSAxMiAxSDEyMlExMzIgMSAxMzYgMTFMMTUwIDM5UTE1NSA0MyAxNTUgNjlaIi8+PHBhdGggZmlsbD0iI2ZmNjI0MSIgZD0iTTAgNDFIMTUzVjcySDBaIi8+CjxwYXRoIGZpbGw9IiMzMjczN2EiIGQ9Ik0xMiAxNEg0OVYzNEgxMlpNNjEgMTRIOTZWMzRINjFaTTExMCAxNEgxMzRMMTQ0IDM0SDExMFoiLz4KPHJlY3QgeD0iLTQiIHk9IjY1IiB3aWR0aD0iMTYzIiBoZWlnaHQ9IjkiIHJ4PSI0Ii8+PGNpcmNsZSBjeD0iMzEiIGN5PSI3MiIgcj0iMTMiIHN0cm9rZS13aWR0aD0iOSIvPjxjaXJjbGUgY3g9IjEyMiIgY3k9IjcyIiByPSIxMyIgc3Ryb2tlLXdpZHRoPSI5Ii8+PHBhdGggZD0iTTEwOCA0MXYyMm03LTE0aDEwIi8+PC9nPjwvc3ZnPgo=" alt=""><div class="context line"><div><h2>${repeat?'Повтор ошибок':g.title}</h2><small>${g.place}</small></div><button class="green" onclick="view(1)">Все темы</button></div></div><div id="task"></div></section>`
 let task=$('#task')
-if(done){task.innerHTML=`<h1>${right===n?'Harika! Отлично!':'Урок завершён'}</h1><h2>Верно с первой попытки · ${right} из ${n}</h2>${state.errors.length?`<button class="primary" onclick="start(0,true)">Повторить ошибки · ${state.errors.length}</button>`:''}<button class="primary" onclick="start(${repeat?state.lesson:(i+1)%groups.length})">${repeat?'Вернуться к уроку':'Дальше · '+groups[(i+1)%groups.length].title}</button><button class="green" onclick="view(1)">Все темы</button>`;return}
+if(done){task.innerHTML=`<h1>${right===n?'Harika! Отлично!':'Урок завершён'}</h1><h2>Верно с первой попытки · ${right} из ${n}</h2>${state.errors.length?`<button class="primary" onclick="start(0,true)">Повторить ошибки · ${state.errors.length}</button>`:''}<button class="primary" onclick="start(${repeat?state.lesson:nextTopic(i)})">${repeat?'Вернуться к уроку':'Дальше · '+groups[nextTopic(i)].title}</button><button class="green" onclick="view(1)">Все темы</button>`;return}
 task.innerHTML=`<div class="line"><div class="meter">${items.map((_,j)=>'<i class="'+(j<pos?'done':j===pos?'now':'')+'"></i>').join('')}</div><small>${pos+1} из ${n}</small></div>
 <div class="hint">${rev?'Что это значит?':'Как сказать по-турецки?'}</div><div class="line"><h1>${rev?x.tr:x.ru}</h1>${rev?sound(x):''}</div>
 ${opts.map((o,j)=>`<button ${pick?'disabled':''} class="choice ${pick?o===x?'good':o===pick?'bad':'':''}" onclick="answer(${j})"><span>${pick&&o===x?'✓':pick===o?'×':j+1}</span>${rev?o.ru:o.tr}</button>`).join('')}
@@ -165,19 +289,54 @@ save();lesson();if(!q.rev)speak(all.indexOf(q.x))
 let button=$('.primary');if(button.getBoundingClientRect().bottom>innerHeight-84)button.scrollIntoView({block:'center'})
 }
 function advance(){if(!quiz.pick)return;quiz.pos++;next();view(0)}
+function match(i){return !filter||(filter===1?i===2||i>=10&&i<16:i===1||i===6||i===7||i>=16)}
+function filters(){return '<div class="filters">'+['Все','Еда','Машина'].map((s,i)=>`<button aria-pressed="${filter===i}" onclick="filter=${i};search='';view(tab)">${s}</button>`).join('')+'</div>'}
 function topics(){
-main.innerHTML='<h1>Темы</h1><p class="muted">Звёзды показывают, сколько фраз вы вспомнили.</p>'+(state.errors.length?'<button class="primary" onclick="start(0,true)">Повторить ошибки · '+state.errors.length+'</button>':'')+'<div class="grid">'+groups.map((g,i)=>`<button class="tile" onclick="start(${i})"><div>${g.title}<small>${g.place}</small></div><strong>${g.items.filter(x=>state.known.includes(x.tr)).length} / ${g.items.length}</strong></button>`).join('')+'</div>'
+main.innerHTML='<h1>Темы</h1><p class="muted">Звёзды показывают, сколько фраз вы вспомнили.</p>'+(state.errors.length?'<button class="primary" onclick="start(0,true)">Повторить ошибки · '+state.errors.length+'</button>':'')+filters()+reading()+ '<div class="grid">'+groups.map((g,i)=>!match(i)?'':`<button class="tile" onclick="start(${i})"><div>${g.title}<small>${g.place}</small></div><strong>${g.items.filter(x=>state.known.includes(x.tr)).length} / ${g.items.length}</strong></button>`).join('')+'</div>'
 }
 function book(){
-main.innerHTML='<h1>Разговорник</h1><input type="search" placeholder="Например, туалет или tuvalet" aria-label="Поиск фразы"><p class="hint">Нажмите на фразу, чтобы показать её крупно.</p><div class="grid" id="results"></div>'
+main.innerHTML='<h1>Разговорник</h1>'+filters()+'<input type="search" placeholder="Например, туалет или tuvalet" aria-label="Поиск фразы"><p class="hint">Нажмите на фразу, чтобы показать её крупно.</p><div class="grid" id="results"></div>'
 $('input').value=search;$('input').oninput=e=>{search=e.target.value;results()};results()
 }
 function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ı','i').trim()}
 function results(){
-$('#results').innerHTML=all.map((x,i)=>norm(x.ru+' '+x.tr+' '+groups[x.i].title).includes(norm(search))?`<div class="tile"><button class="word" onclick="show(${i})">${x.tr}<small>${x.ru}</small></button>${sound(x)}</div>`:'').join('')||'Попробуйте другое слово.'
+$('#results').innerHTML=all.map((x,i)=>match(x.i)&&norm(x.ru+' '+x.tr+' '+groups[x.i].title).includes(norm(search))?`<div class="tile"><button class="word" onclick="show(${i})">${x.tr}<small>${x.ru}</small></button>${sound(x)}</div>`:'').join('')||'Попробуйте другое слово.'
 }
-function show(i){let x=all[i];modal.innerHTML=`<div class="line">${sound(x)}<button onclick="modal.close()">Закрыть</button></div><h1>${x.tr}</h1><p>${x.ru}</p>`;modal.showModal()}
+function show(i){let x=all[i];modal.innerHTML=`<div class="line">${sound(x)}<button onclick="modal.close()">Закрыть</button></div><h1>${x.tr}</h1><p>${x.ru}</p>${tip(x)?'<div class="note">'+tip(x)+'</div>':''}`;modal.showModal()}
+const scenes=[
+[1,'В пекарне','PEYNİRLİ PİDE','Какую начинку вы получите?','Сыр','Фарш','Картофель','Peynir — сыр. Суффикс -li означает «с». Для сравнения, kıymalı — с фаршем.'],
+[1,'В кофейне','SADE TÜRK KAHVESİ','Что принесут к столику?','Кофе без сахара','Сладкий кофе','Кофе с молоком','Sade — без добавок. Если нужен сладкий кофе, попросите şekerli.'],
+[1,'На доске у кафе','GÜNÜN ÇORBASI','Какой вопрос стоит задать, если хочется именно чечевичный суп?','Mercimek çorbası mı?','Acı mı?','Paket mi?','Günün çorbası — суп дня. Mercimek — чечевица. Acı mı? — острый? Paket mi? — с собой?'],
+[1,'На кассе','Burada mı, paket mi?','Вы хотите поесть за столиком. Что ответить?','Burada, lütfen.','Paket, lütfen.','Hesap, lütfen.','Burada — здесь. Paket — с собой, hesap — счёт.'],
+[1,'На витрине','ETLİ · ETSİZ','Как попросить блюдо без мяса?','Etsiz olsun.','Etli olsun.','Acısız olsun.','Et — мясо. Etsiz — без мяса, etli — с мясом. Acısız — неострый.'],
+[1,'В чайной','Açık mı, demli mi?','Вы любите крепкий чай. Что выбрать?','Demli','Açık','Şekerli','Dem — заварка. Açık çay — светлый, некрепкий чай. Şekerli — с сахаром.'],
+[2,'У стоянки','ÜCRETSİZ OTOPARK','Сколько стоит парковка?','Бесплатно','По тарифу на въезде','Парковаться нельзя','Ücret — плата. Суффикс -siz означает «без». У платной парковки будет написано ücretli.'],
+[2,'Перед тоннелем','BUZLANMA TEHLİKESİ','О чём предупреждают?','Возможен гололёд','Тоннель закрыт','Впереди туман','Buz — лёд. Buzlanma — обледенение. Tehlike — опасность.'],
+[2,'На заправке','Plakanız nedir?','Что хочет узнать заправщик?','Госномер машины','Номер колонки','Сколько литров залить','Plaka — номерной знак. Колонка — pompa, литр — litre.'],
+[2,'На трассе','YOL ÇALIŞMASI','Что впереди?','Дорожные работы','Заправка','Зона отдыха','Yol — дорога. Çalışma — работа. Зону отдыха обозначают словами dinlenme tesisi.'],
+[2,'В поисках мастера','OTO LASTİK TAMİRİ','С какой проблемой сюда обратиться?','Прокол шины','Разрядился аккумулятор','Не работает печка','Lastik — шина, tamir — ремонт. Мастера называют lastikçi.'],
+[2,'В сервисе','İŞÇİLİK HARİÇ','Мастер назвал сумму. Что он уточнил?','Работа оплачивается отдельно','Работа уже включена','Запчастей нет в наличии','İşçilik — работа мастера. Hariç — кроме, dahil — включая.']
+]
+let deck,idx,points,choices,selected
+function reading(){return `<button class="scene" onclick="beginRead()"><div>${['Меню и вывески','Читаем меню','Знаки и сервис'][filter]}<small>Что это значит в дороге? · ${filter?6:12} ситуаций</small></div><b>Начать</b></button>`}
+function beginRead(){deck=shuffle(scenes.filter(a=>!filter||a[0]===filter));idx=points=0;readNext()}
+function readNext(){
+scrollTo(0,0)
+if(idx>=deck.length){main.innerHTML=`<div class="sceneBox"><h1>Верно · ${points} из ${deck.length}</h1><button class="primary" onclick="beginRead()">Ещё раз</button><button class="green" onclick="view(1)">К темам</button></div>`;return}
+selected=-1;choices=shuffle(deck[idx].slice(4,7));renderRead()
+}
+function chooseRead(j){if(selected!==-1)return;selected=j;if(choices[j]===deck[idx][4])points++;renderRead()}
+function renderRead(){
+const [kind,place,label,question,answer,,,note]=deck[idx],picked=selected>=0
+main.innerHTML=`<div class="sceneBox"><div class="line"><button class="green" onclick="view(1)">К темам</button><small>${idx+1} из ${deck.length}</small></div><h2>${place}</h2><div lang="tr" class="sign ${kind===1?'menu':''}">${label}</div><p>${question}</p>${choices.map((s,j)=>`<button onclick="chooseRead(${j})" class="choice ${picked?s===answer?'good':selected===j?'bad':'':''}" ${picked?'disabled':''}>${picked&&s===answer?'✓ ':selected===j?'× ':''}${s}</button>`).join('')}${picked?`<div class="note" role="status"><b>${choices[selected]===answer?'Верно!':'Разберём фразу'}</b><br>${note}</div><button class="primary" onclick="idx++;readNext()">${idx+1===deck.length?'Итоги':'Дальше'}</button>`:''}</div>`
+}
+
 start(state.lesson)
+function openLink(){
+const id=location.hash.slice(1)
+if(['food','car','read'].includes(id)){filter=['read','food','car'].indexOf(id);view(1);if(!filter)beginRead();history.replaceState(null,'',location.pathname+location.search)}
+}
+if(typeof window!=='undefined'){openLink();window.addEventListener('hashchange',openLink)}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{})
 
 </script></html>

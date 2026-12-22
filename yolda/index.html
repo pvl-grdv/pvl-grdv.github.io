@@ -7,7 +7,8 @@
 @media(max-width:760px){.feedback{font-size:15px}.filters button{flex:1;padding:0 10px}.context h2{font-size:16px}.context button{flex:none;font-size:14px}}
 .word,.cue{display:flex;align-items:center;gap:11px}.picture{font-size:24px;line-height:1.3;flex:none;max-width:3em}.cue{align-items:flex-start;margin-top:5px;line-height:1.4;font-size:16px}.cue strong{display:block;font-size:14px;color:#007064}.explain+.explain,.extra{margin-top:9px}.extra{border-top:1px solid #c8ddd6;padding-top:9px}.word{min-width:0}.word>span:last-child{min-width:0}.feedback .picture{font-size:21px}select{width:100%;background:white;color:inherit;border:2px solid #dbe4de;border-radius:14px;padding:11px;font:inherit;margin-top:12px}select+input{margin-top:9px}dialog{max-height:88svh;overflow:auto}.feedback .cue{font-size:15px}.note .cue{margin:0}.note{overflow-wrap:anywhere}@media(max-width:400px){dialog{padding:16px}.note{padding:11px}.picture{font-size:21px}.word{font-size:16px}}
 .quick{max-width:580px;margin:auto}.quicktabs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0 6px}.quicktabs button{background:white;border:1px solid #ceddd6;border-radius:14px;padding:10px 4px}.quicktabs button[aria-pressed=true]{background:#d8f2e9;border:2px solid #087967;color:#005747}.qrow{border-bottom:1px solid #d3dfd8;padding:10px 0}.qrow small{display:block;font-size:15px;font-weight:450}.qrow button[aria-expanded]:after{content:'＋';margin-left:auto;color:#00796b}.qrow button[aria-expanded=true]:after{content:'−'}.quick #num{margin:6px 0;font-size:20px}.quick .note{margin-top:9px}.quick .note h2{margin-top:6px}.quick h2{font-size:21px}.quick h1{font-size:24px}.quick .line>button.green{flex:none}.quick .note .audio{background:white}.quick .note .line button{font-size:15px}@media(max-width:410px){.quicktabs button{font-size:14px}.quick h1{font-size:21px}.quick .note{padding:10px}.quick .line>button.green{font-size:14px}}
-</style>
+.dishEntry{display:flex;justify-content:space-between;align-items:center;width:100%;font-size:21px;background:#ffe4bc;padding:12px 15px;border-radius:16px;margin-top:13px;text-align:left}.dishEntry small,.dishName small{display:block;color:#435958;font-weight:500}.dishName{font-size:21px;text-align:left;line-height:1.4}.dishName small{color:#087466}.foodIndex{max-width:810px;margin:auto}.foodIndex select{min-width:0;font-size:16px;padding:10px 6px}.foodIndex h1{margin:8px 0}.foodIndex article{background:white;border-radius:17px;padding:15px;border:1px solid #dce4de}.foodIndex article>b{display:block;margin:7px 0 3px}.foodIndex article p{line-height:1.45;color:#405455}#foodList{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr))}.foodIndex .line{gap:5px}.foodIndex .line button{font-size:15px}.foodIndex .line .dishName{font-size:21px}.foodIndex .line .audio{margin-left:7px}.foodIndex .muted{max-width:480px}@media(min-width:761px){main:has(.foodIndex){padding-top:10px}}
+.foodNote{display:block;margin:7px 0 0;font-size:15px;color:#32544e;font-weight:400}</style>
 <header><b class="logo"></b><nav></nav><span class="score"></span></header><main></main><dialog></dialog><div hidden id="toast" role="status"></div>
 <script>
 const groups=`Первые слова|На границе
@@ -332,14 +333,14 @@ function topics(){
 main.innerHTML='<h1>Темы</h1><p class="muted">Звёзды показывают, сколько фраз вы вспомнили.</p>'+(state.errors.length?'<button class="primary" onclick="start(0,true)">Повторить ошибки · '+state.errors.length+'</button>':'')+filters()+reading()+ '<div class="grid">'+groups.map((g,i)=>!match(i)?'':`<button class="tile" onclick="start(${i})"><div>${g.title}<small>${g.place}</small></div><strong>${g.items.filter(x=>state.known.includes(x.tr)).length} / ${g.items.length}</strong></button>`).join('')+'</div>'
 }
 function book(){
-main.innerHTML='<h1>Разговорник</h1>'+filters()+choicesLang()+'<input type="search" placeholder="Например, туалет или tuvalet" aria-label="Поиск фразы"><p class="hint">Нажмите на фразу, чтобы показать её крупно.</p><div class="grid" id="results"></div>'
+main.innerHTML='<div class="line"><h1>Разговорник</h1><button class="green" onclick="menuRender()">🍲 Меню</button></div>'+filters()+choicesLang()+'<input type="search" placeholder="Например, туалет или tuvalet" aria-label="Поиск фразы"><p class="hint">Нажмите на фразу, чтобы показать её крупно.</p><div class="grid" id="results"></div>'
 $('input').value=search;$('input').oninput=e=>{search=e.target.value;results()};results()
 }
 function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ı','i').trim()}
 function results(){
-$('#results').innerHTML=all.map((x,i)=>match(x.i)&&(!cueLang||x.links.some(([l])=>l===cueLang))&&norm(x.ru+' '+x.tr+' '+groups[x.i].title+' '+x.picture+' '+x.links.map(a=>a[1]).join(' ')).includes(norm(search))?`<div class="tile"><button class="word" onclick="show(${i})">${picture(x)}<span>${x.tr}<small>${x.ru}</small></span></button>${sound(x)}</div>`:'').join('')||'Попробуйте другое слово.'
+$('#results').innerHTML=all.map((x,i)=>match(x.i)&&(!cueLang||x.links.some(([l])=>l===cueLang))&&norm(x.ru+' '+x.tr+' '+groups[x.i].title+' '+x.picture+' '+x.links.map(a=>a[1]).join(' ')).includes(norm(search))?`<div class="tile"><button class="word" onclick="show(${i})">${picture(x)}<span>${x.tr}<small>${x.ru}</small>${foodNote(x)}</span></button>${sound(x)}</div>`:'').join('')||'Попробуйте другое слово.'
 }
-function show(i){let x=all[i];document.body.append($('#toast'));modal.innerHTML=`<div class="line">${sound(x)}<button class="green" onclick="speak(${i},true)">Медленнее</button><button onclick="modal.close()">Закрыть</button></div><h1>${x.tr}</h1><p>${x.ru}</p><div class="note">${cue(x,true)}</div><p class="muted" style="margin-top:16px" id="voiceName"></p>`;modal.showModal();modal.append($('#toast'));voiceLabel()}
+function show(i){let x=all[i];document.body.append($('#toast'));modal.innerHTML=`<div class="line">${sound(x)}<button class="green" onclick="speak(${i},true)">Медленнее</button><button onclick="modal.close()">Закрыть</button></div><h1>${x.tr}</h1><p>${x.ru}</p>${foodNote(x)}<div class="note">${cue(x,true)}</div><p class="muted" style="margin-top:16px" id="voiceName"></p>`;modal.showModal();modal.append($('#toast'));voiceLabel()}
 const scenes=[
 [1,'В пекарне','PEYNİRLİ PİDE','Какую начинку вы получите?','Сыр','Фарш','Картофель','Peynir — сыр. Суффикс -li означает «с». Для сравнения, kıymalı — с фаршем.'],
 [1,'В кофейне','SADE TÜRK KAHVESİ','Что принесут к столику?','Кофе без сахара','Сладкий кофе','Кофе с молоком','Sade — без добавок. Если нужен сладкий кофе, попросите şekerli.'],
@@ -435,7 +436,7 @@ const asks=[
 [['Otogaz var mı?','У вас есть газ (LPG)?'],['Otogaz, lütfen.','Газ, пожалуйста.'],['Otogazı doldurur musunuz?','Заправьте полный баллон LPG, пожалуйста.'],['Otogaz pompası nerede?','Где газовая колонка?'],['Beş yüz liralık otogaz, lütfen.','Газа на 500 лир, пожалуйста.'],['Litresi ne kadar?','Сколько за литр?'],['Benzin değil, otogaz.','Газ, не бензин.']],
 [],[],
 [['Müzeye giriş ücretli mi?','Вход в музей платный?'],['Giriş ücretsiz mi?','Вход бесплатный?'],['Çocuklar için de ücretli mi?','Для детей тоже платно?'],['Kızım yedi yaşında. Bilet gerekiyor mu?','Дочке семь лет. Нужен билет?'],['İki yetişkin, bir çocuk. Toplam ne kadar?','Двое взрослых и ребёнок. Сколько всего?'],['Bugün açık mı?','Сегодня открыто?'],['Son giriş saat kaçta?','Во сколько последний вход?']],
-[['Otopark ücretli mi?','Парковка платная?'],['Buraya ücretsiz park edebilir miyiz?','Здесь можно припарковаться бесплатно?'],['Saatlik mi, günlük mü?','Оплата за час или за день?'],['İki saat için ne kadar?','Сколько за два часа?'],['Nerede ödeme yapıyoruz?','Где платить?'],['Gece de açık mı?','Ночью тоже открыто?'],['Otogazlı araçlar girebilir mi?','Сюда можно на машине с ГБО?']]
+[['Otopark ücretli mi?','Парковка платная?'],['Buraya ücretsiz park edebilir miyiz?','Здесь можно припарковаться бесплатно?'],['Saatlik mi, günlük mü?','Оплата за час или за день?'],['İki saat için ne kadar?','Сколько за два часа?'],['Nerede ödeme yapıyoruz?','Где платить?'],['Gece de açık mı?','Ночью тоже открыто?'],['Açık otopark nerede?','Где открытая парковка?'],['Otogazlı araçlar girebilir mi?','Сюда можно на машине с ГБО?']]
 ]
 const parseRows=s=>s.split('\n').map(row=>{let [tr,ru,reply,meaning]=row.split('|');return {tr,ru,reply,meaning}})
 lines[1].splice(1,0,...parseRows(`Otogaz var.|Газ есть.|Doldurun, lütfen.|Заправьте до полного, пожалуйста.
@@ -466,11 +467,11 @@ Araç başına yüz lira.|100 лир с машины.
 Sadece nakit.|Только наличные.
 Otopark dolu.|Свободных мест нет.
 Park yasak.|Парковка запрещена.
-Otogazlı araçlar giremez.|Машинам с ГБО въезд запрещён.
+Bu kapalı otoparka LPG’li araçlar giremez.|В этот закрытый паркинг машинам с ГБО въезд запрещён.
 Sadece müşteriler için.|Только для клиентов.
 Müze ücretsiz, otopark ücretli.|Музей бесплатный, парковка платная.`))
 function handy(i){
-const help=['','<b>LPG = Otogaz</b> · benzin — бензин, motorin — дизель.','','','<b>Ücretli</b> — платно · <b>ücretsiz</b> — бесплатно.<br>Giriş — вход, kişi başı — с человека.','<b>Ücretli</b> — платно · <b>ücretsiz</b> — бесплатно.<br>Saatlik — за час, günlük — за день. На знаке LPG’li araçlar giremez — запрет въезда для машин с ГБО.'][i]
+const help=['','<b>LPG = Otogaz</b> · benzin — бензин, motorin — дизель.','','','<b>Ücretli</b> — платно · <b>ücretsiz</b> — бесплатно.<br>Giriş — вход, kişi başı — с человека.','<b>Ücretli</b> — платно · <b>ücretsiz</b> — бесплатно.<br>Saatlik — за час, günlük — за день.<br>Açık otopark — открытая парковка, kapalı otopark — закрытая. Для LPG у закрытых паркингов есть ограничения. Уточните допуск у въезда.'][i]
 return (help?'<div class="note">'+help+'</div>':'')+(asks[i].length?'<h2>Что сказать</h2>'+asks[i].map(([tr,ru],j)=>`<div class="qrow line"><button class="word" onclick="bigAsk(${i},${j})"><span>${tr}<small>${ru}</small></span></button><button class="audio" aria-label="Слушать вопрос" onclick="playText(asks[${i}][${j}][0])">${icon(4)}</button></div>`).join(''):'')
 }
 function bigAsk(i,j){
@@ -480,6 +481,180 @@ modal.innerHTML=`<div class="line"><button class="audio" aria-label="Слуша�
 modal.showModal();modal.append($('#toast'))
 }
 
+const dishes=`Ризе|Супы|Karalahana çorbası|Суп из листовой капусты|Листовая капуста, кукуруза, фасоль. Бывает с тыквой, животным жиром или мясом.
+Ризе|Завтрак|Muhlama|Тягучая горячая сырная масса|Сыр, сливочное масло, кукурузная мука. В меню также mıhlama.
+Ризе|Сладкое|Laz böreği|Слоёный пирог с кремом|Тонкое тесто, молоко, яйца, масло, сахар. В крем иногда кладут чёрный перец.
+Ризе|Напитки|Rize çayı|Чёрный чай|Чайные листья, вода. Açık — посветлее, demli — покрепче.
+Трабзон|Мясо|Akçaabat köftesi|Небольшие котлеты на гриле|Говядина, говяжий жир, хлеб, чеснок, соль.
+Трабзон|Завтрак|Kuymak|Горячий сыр с кукурузной мукой|Сливочное масло, кукурузная мука, местный сыр, вода. Близко к muhlama.
+Трабзон|Выпечка|Trabzon pidesi|Круглая открытая лепёшка|Дрожжевое тесто, сыр или фарш, масло. Сверху могут разбить яйцо.
+Трабзон|Сладкое|Hamsiköy sütlacı|Молочный рисовый пудинг|Молоко, рис, сахар. Часто посыпают фундуком. Hamsiköy — название посёлка, рыбы здесь нет.
+Чёрное море|Рыба|Hamsi tava|Жареная хамса|Хамса, кукурузная мука, соль, масло. Мелкие кости могут остаться.
+Чёрное море|Рыба|Hamsili pilav|Рис под корочкой из хамсы|Хамса, рис, лук, зелень. Бывают изюм и кедровые орешки.
+Чёрное море|Рыба|Hamsi buğulama|Хамса под крышкой|Хамса, лук, лимон, часто помидоры и зелень. Рыба тушится в собственном соку.
+Чёрное море|Выпечка|Mısır ekmeği|Кукурузный хлеб|Кукурузная мука, вода, соль. Иногда добавляют пшеничную муку.
+Орду|Овощи|Melocan kavurması|Обжаренные молодые побеги|Побеги смилакса, лук, масло. Иногда готовят с яйцом.
+Орду|Овощи|Fasulye turşusu kavurması|Обжаренная квашеная фасоль|Квашеная стручковая фасоль, лук, масло, иногда чеснок. Кисловатая.
+Орду|Закуски|Kavrulmuş fındık|Жареный фундук|Цельные ядра фундука. Çiğ fındık — необжаренный.
+Самсун|Выпечка|Bafra pidesi|Длинная закрытая пиде|Тонкое тесто, обжаренный фарш, лук, чёрный перец, сливочное масло.
+Самсун|Выпечка|Nokul|Сладкие рулетики|Тесто, изюм, грецкие орехи, сахар. Начинка зависит от пекарни.
+Амасья|Супы|Çatal çorbası|Густой чечевичный суп|Зелёная чечевица, дроблёная пшеница, фарш, лук, специи.
+Амасья|Мясо|Bakla dolması|Свёртки в виноградных листьях|Сушёные бобы, пшеница, булгур, мясной фарш, лук, томатная паста. Бывает с курдюком.
+Амасья|Супы|Toyga çorbası|Кисловатый суп с нутом|Йогурт, пшеница, нут, мята. Для густоты могут добавить яйцо и муку.
+Амасья|Сладкое|Elma tatlısı|Яблоко в сиропе|Яблоко, сахар, корица или гвоздика. Возможны орехи и каймак.
+Каппадокия|Мясо|Testi kebabı|Жаркое в глиняном кувшине|Говядина или баранина, помидоры, перец, чеснок. Горлышко часто запечатывают тестом.
+Каппадокия|Мясо|Nevşehir tava|Баранина в печи|Кусочки ягнятины, зелёный перец, чеснок, курдючный жир, иногда помидоры.
+Каппадокия|Овощи|Ağ pakla|Белая фасоль в горшочке|Фасоль, лук, томатная паста. Часто тушат с мясом или на кости. Встречается написание ağpakla.
+Каппадокия|Сладкое|Köftür|Плотное виноградное лакомство|Виноградный сок или сусло, мука либо крахмал. Нарезают кусочками, едят с орехами.
+Мерсин|Мясо|Et tantuni|Мелко нарезанное мясо в хлебе|Говядина, масло, красный перец, помидоры, лук, петрушка, сумах. Dürüm — в лаваше.
+Мерсин|Мясо|Tavuk tantuni|Тантуни с курицей|Курица, масло, красный перец, лук, зелень, помидоры, лаваш или хлеб.
+Мерсин|Мясо|Yoğurtlu tantuni|Нарезанный рулет под йогуртом|Лаваш, мясо или курица, йогурт, масло с красным перцем.
+Мерсин|Овощи|Batırık|Холодный булгур с зеленью|Мелкий булгур, тахини из кунжута, томаты, лук, зелень, лимон. Бывает с арахисом. Подают жидким или в виде котлеток.
+Мерсин|Закуски|Tarsus humusu|Тёплый хумус|Нут, тахини из кунжута, лимон, чеснок. Сверху бывает горячее масло с перцем или вяленое мясо.
+Мерсин|Сладкое|Kerebiç|Печенье с белой пеной|Манная крупа, масло, фисташки или грецкие орехи. Пена из сахара и корня мыльнянки.
+Мерсин|Сладкое|Cezerye|Морковная сладость|Уваренная морковь, сахар, фисташки, фундук или грецкие орехи, кокосовая стружка.
+Мерсин|Напитки|Şalgam suyu|Кисло-солёный овощной напиток|Тёмная морковь, репа, соль, закваска на булгуре. Acılı — с острым перцем.
+Кайсери|Мясо|Kayseri mantısı|Крошечные пельмени|Тесто, фарш, лук. Обычно сверху чесночный йогурт и масло с перцем.
+Кайсери|Мясо|Yağlama|Стопка тонких лепёшек с мясом|Лепёшки şebit, фарш, помидоры, лук, перец. Подают с йогуртом, часто чесночным.
+Кайсери|Выпечка|Yağ mantısı|Жареные пельмешки|Дрожжевое тесто, мясной фарш, лук, йогурт, томатный соус.
+Кайсери|Мясо|Pastırma|Вяленая говядина|Говядина, соль, обмазка из пажитника, чеснока и красного перца.
+Кайсери|Сладкое|Nevzine|Ореховый пирог в сиропе|Мука, кунжутная паста, грецкие орехи, масло, сироп с виноградным пекмезом.
+Сивас|Мясо|Sivas köftesi|Плоские котлеты на гриле|В традиционной версии мясо и соль. Говядина или смесь с бараниной.
+Сивас|Супы|Peskütan çorbası|Кисломолочный суп с пшеницей|Концентрированный кисломолочный продукт пескютан, пшеница, лук, масло, мята. Встречается с чечевицей.
+Сивас|Супы|Kesme çorbası|Суп с домашней лапшой|Чечевица, нарезанное тесто, лук, томатная паста, масло и мята.
+Эрзинджан|Супы|Erzincan çorbası|Лапша с маленькими фрикадельками|Домашняя лапша, мясной фарш, йогурт, чеснок, зелень. Также встречается название kesme çorbası.
+Эрзинджан|Завтрак|Erzincan tulum peyniri|Выдержанный рассыпчатый сыр|Как правило, овечье молоко, закваска или сычужный фермент, соль.
+Эрзинджан|Сладкое|Gasefe|Мягкая курага с орехами|Сушёные абрикосы, сливочное масло, грецкие орехи. Иногда добавляют сахар.
+Эрзурум|Мясо|Cağ kebabı|Баранина с горизонтального вертела|Ягнятина или баранина, лук, соль, чёрный перец. Срезают на небольшие шампуры.
+Эрзурум|Супы|Ayran aşı|Йогуртовый суп с кинзой|Йогурт, пшеница, маленькие мясные фрикадельки, кинза. Aşotu здесь означает кинзу.
+Эрзурум|Сладкое|Kadayıf dolması|Жареные рулетики из нитей теста|Тесто кадаиф, грецкие орехи, яйцо, масло, сахарный сироп.
+Везде|Завтрак|Serpme kahvaltı|Большой завтрак на стол|Сыры, оливки, хлеб, джемы, мёд, масло, овощи, часто яйца и чай. Уточните цену за человека.
+Везде|Завтрак|Menemen|Яичница с томатами|Яйца, помидоры, зелёный перец, масло. Лук кладут не везде.
+Везде|Завтрак|Sucuklu yumurta|Яичница с пряной колбасой|Яйца, суджук из говядины или смеси мяса, чеснок, специи.
+Везде|Завтрак|Bal kaymak|Мёд с густыми сливками|Мёд и каймак из коровьего или буйволиного молока.
+Везде|Завтрак|Haşlanmış yumurta|Варёное яйцо|Куриное яйцо. Katı — вкрутую, rafadan — всмятку.
+Везде|Завтрак|Beyaz peynir|Белый рассольный сыр|Коровье, овечье или козье молоко, соль, фермент.
+Везде|Завтрак|Zeytin|Оливки|Зелёные или чёрные оливки, соль, иногда масло и специи.
+Везде|Супы|Mercimek çorbası|Чечевичный суп-пюре|Красная чечевица, лук, часто морковь и картофель. Бульон бывает мясным.
+Везде|Супы|Ezogelin çorbası|Пряный суп с крупами|Красная чечевица, булгур, рис, лук, томатная паста, мята, красный перец.
+Везде|Супы|Yayla çorbası|Мягкий йогуртовый суп|Йогурт, рис, яйцо, мука, сушёная мята, масло.
+Везде|Супы|Tavuk suyu çorbası|Куриный суп|Куриный бульон, кусочки курицы, часто вермишель, лимон.
+Везде|Супы|İşkembe çorbası|Суп из рубца|Говяжий желудок, бульон, мука. Часто с чесноком и уксусом.
+Везде|Супы|Kelle paça|Суп из головы и ножек|Мясо головы и ножки овцы или коровы, наваристый бульон, чеснок, лимон.
+Везде|Супы|Tarhana çorbası|Суп из ферментированной смеси|Сушёная смесь из муки, йогурта, помидоров, перца и лука. Иногда острый.
+Везде|Выпечка|Simit|Хрустящее кольцо|Пшеничное тесто, виноградный пекмез, кунжут.
+Везде|Выпечка|Poğaça|Мягкая булочка|Тесто с маслом, часто яйцо и молоко. Начинки — сыр, картофель, оливки. Sade — без начинки.
+Везде|Выпечка|Su böreği|Слоёный пирог из отварного теста|Яичное тесто, масло, часто белый сыр с петрушкой. Бывает и мясная версия.
+Везде|Выпечка|Peynirli pide|Пиде с сыром|Дрожжевое тесто, белый или плавкий сыр, масло, иногда яйцо.
+Везде|Выпечка|Kıymalı pide|Пиде с фаршем|Дрожжевое тесто, фарш, лук, помидоры и перец.
+Везде|Выпечка|Kuşbaşılı pide|Пиде с кусочками мяса|Тесто, мелкие кубики говядины или баранины, перец и помидоры.
+Везде|Выпечка|Lahmacun|Тонкая лепёшка с мясной начинкой|Фарш, помидоры, красный перец, лук, петрушка и специи на тонком тесте.
+Везде|Выпечка|Ispanaklı gözleme|Лепёшка со шпинатом|Тонкое пресное тесто, шпинат, лук, часто сыр и сливочное масло.
+Везде|Выпечка|Patatesli gözleme|Лепёшка с картошкой|Тесто, размятый картофель, лук, масло, иногда острый перец.
+Везде|Мясо|Adana kebap|Острый кебаб из рубленого мяса|Баранина, курдючный жир, красный перец, соль.
+Везде|Мясо|Urfa kebap|Обычно неострый рубленый кебаб|Баранина, курдючный жир, соль. Уточните остроту при заказе.
+Везде|Мясо|Tavuk şiş|Куриный шашлык|Кусочки курицы, масло, специи, часто йогурт или томатная паста в маринаде.
+Везде|Мясо|Kuzu şiş|Шашлык из ягнятины|Кусочки ягнятины, жир, соль, специи. Часто с печёными овощами.
+Везде|Мясо|Et döner|Мясо с вертикального вертела|Говядина или баранина, жир и маринад. В порции могут быть хлеб или рис.
+Везде|Мясо|Tavuk döner|Курица с вертикального вертела|Маринованная курица, специи. В рулете могут быть картошка, соленья и соус.
+Везде|Мясо|İskender kebap|Дёнер на кусочках пиде|Тонкие ломтики мяса, хлеб, томатный соус, горячее сливочное масло и йогурт.
+Везде|Мясо|Köfte|Котлетки из фарша|Обычно говядина или баранина, лук, специи. Возможны хлеб и яйцо.
+Везде|Мясо|İçli köfte|Булгур с мясной начинкой|Оболочка из булгура, внутри фарш, лук, специи и нередко грецкие орехи. Варят или жарят.
+Везде|Мясо|Ciğer şiş|Печень на шампуре|Печень ягнёнка или говяжья, жир, соль и специи.
+Везде|Мясо|Karnıyarık|Фаршированный баклажан|Баклажан, фарш, лук, помидоры, зелёный перец и чеснок.
+Везде|Мясо|Etli güveç|Мясное рагу в горшке|Говядина или баранина, баклажаны, перец, лук, помидоры и чеснок.
+Везде|Рыба|Levrek ızgara|Сибас на гриле|Сибас, соль, масло, лимон. Часто подают целиком.
+Везде|Рыба|Çipura ızgara|Дорада на гриле|Дорада, масло, соль, лимон. Обычно целая рыба с костями.
+Везде|Рыба|Alabalık|Форель|Форель, масло, соль. Güveçte — в глиняной посуде, kaşarlı — с сыром.
+Везде|Рыба|Balık ekmek|Рыба в хлебе|Филе рыбы, часто скумбрии, хлеб, лук, салат, лимон.
+Везде|Рыба|Midye dolma|Фаршированные мидии|Мидии, рис, лук, чёрный перец, специи, лимон.
+Везде|Овощи|İmam bayıldı|Баклажан с овощами|Баклажан, лук, чеснок, помидоры, оливковое масло. Похож на мясной karnıyarık.
+Везде|Овощи|Kuru fasulye|Тушёная белая фасоль|Фасоль, лук, томатная паста. Бывает с мясом, суджуком или на мясном бульоне.
+Везде|Овощи|Yaprak sarma|Виноградные листья с начинкой|Рис или булгур, лук, зелень, специи. Etli — с фаршем, zeytinyağlı — на оливковом масле.
+Везде|Овощи|Biber dolması|Фаршированный перец|Перец, рис, лук, томаты, зелень. В мясной версии есть фарш.
+Везде|Овощи|Mücver|Кабачковые оладьи|Кабачок, яйцо, мука, укроп, зелёный лук, иногда сыр.
+Везде|Гарниры|Pirinç pilavı|Рассыпчатый рис|Рис, масло, нередко вермишель и куриный бульон.
+Везде|Гарниры|Bulgur pilavı|Булгур с овощами|Дроблёная пшеница, лук, томаты, перец, масло. Возможен мясной бульон.
+Везде|Гарниры|Patates kızartması|Картофель фри|Картофель, масло для жарки, соль.
+Везде|Закуски|Cacık|Йогурт с огурцами|Йогурт, огурец, чеснок, мята, вода или оливковое масло.
+Везде|Закуски|Haydari|Густая йогуртовая закуска|Отцеженный йогурт, чеснок, мята или укроп, иногда белый сыр.
+Везде|Закуски|Acılı ezme|Острая овощная закуска|Мелко рубленные помидоры, перец, лук, зелень, гранатовый соус.
+Везде|Закуски|Çoban salatası|Салат из свежих овощей|Помидоры, огурцы, лук, перец, петрушка, лимон и масло.
+Везде|Закуски|Kısır|Салат из булгура|Мелкий булгур, томатная и перечная паста, зелень, лимон или гранатовый соус.
+Везде|Закуски|Çiğ köfte|Пряные котлетки без обжарки|В уличных лавках обычно булгур, томатная и перечная паста, специи. Etsiz — без мяса.
+Везде|Сладкое|Künefe|Горячий сырный десерт|Нити теста кадаиф, несолёный сыр, масло, сироп. Сверху часто фисташки.
+Везде|Сладкое|Baklava|Пахлава|Тонкие слои теста, сливочное масло, сироп, фисташки или грецкие орехи.
+Везде|Сладкое|Sütlaç|Рисовый пудинг|Молоко, рис, сахар. Fırın sütlaç — запечённый, с румяной корочкой.
+Везде|Сладкое|Kabak tatlısı|Тыква в сиропе|Тыква, сахар. Часто сверху грецкие орехи или кунжутная паста.
+Везде|Сладкое|Dondurma|Мороженое|Молоко, сахар, часто салеп. Fıstıklı — обычно с фисташками, çikolatalı — с шоколадом.
+Везде|Напитки|Ayran|Солоноватый кисломолочный напиток|Йогурт, вода, соль.
+Везде|Напитки|Salep|Густой горячий молочный напиток|Молоко, сахар, порошок из клубней орхидей или готовая смесь с крахмалом, корица.
+Везде|Напитки|Türk kahvesi|Кофе по-турецки|Мелко молотый кофе, вода. Sade — без сахара, orta — средне сладкий, şekerli — сладкий.
+Везде|Напитки|Maden suyu|Минеральная вода|Обычно газированная. Для простой воды попросите su, для негазированной — gazsız su.`.trim().split('\n').map((row,id)=>{let [region,cat,tr,ru,ingredients]=row.split('|');return {id,region,cat,tr,ru,ingredients}})
+const dic=`et|мясо
+kıyma|фарш
+dana|говядина
+kuzu|баранина ягнятина
+tavuk|курица
+balık|рыба
+yumurta|яйцо
+peynir|сыр
+yoğurt|йогурт
+süt|молоко
+soğan|лук
+sarımsak|чеснок
+acı|острый
+biber|перец
+domates|помидоры
+patlıcan|баклажан
+patates|картофель
+pirinç|рис
+mercimek|чечевица
+fasulye|фасоль
+nohut|нут
+tereyağı|масло
+ceviz|грецкие орехи
+fındık|фундук
+fıstık|фисташки
+yer fıstığı|арахис
+susam|кунжут
+tahin|тахини
+şeker|сахар
+ızgara|гриль
+çorba|суп`.split('\n').map(r=>r.split('|'))
+const foodAsk=[['İçinde ne var?','Что внутри?'],['Acı mı?','Это острое?'],['Çocuk için acısız olabilir mi?','Можно для ребёнка без острого?'],['Dana eti mi, kuzu eti mi?','Говядина или баранина?'],['Et suyu veya tavuk suyu var mı?','Есть мясной или куриный бульон?'],['Sarımsaksız ve soğansız olabilir mi?','Можно без чеснока и лука?'],['İçinde kuruyemiş var mı?','Есть орехи или семечки?'],['Yer fıstığı var mı?','Есть арахис?'],['İçinde susam veya tahin var mı?','Есть кунжут или тахини?'],['Kılçığı var mı?','В рыбе есть косточки?']]
+const foodMap=new Map(dishes.map(d=>[norm(d.tr),d.ingredients]))
+function foodNote(x){return foodMap.has(norm(x.tr))?'<small class="foodNote">'+foodMap.get(norm(x.tr))+'</small>':''}
+let menuQ='',region='',kind='',menuPool=[]
+function menuNorm(s){return norm(s).replace(/ё/g,'е').replace(/хамсу|хамсы/g,'хамса').replace(/фисташки|фисташек/g,'фисташ').replace(/орехи|орехов/g,'орех').replace(/курица|курицы|курицу/g,'куриц')}
+function menuRender(){
+const options=(key,v)=>[...new Set(dishes.map(d=>d[key]))].map(c=>`<option ${c===v?'selected':''}>${c}</option>`).join('')
+main.innerHTML=`<section class="foodIndex"><div class="line"><button class="green" onclick="fastHome(0)">К кафе</button><button class="green" onclick="openFood(-1)">Спросить о составе</button></div>
+<h1>Что в меню?</h1><p class="muted">Основные ингредиенты по типичным рецептам. Точный состав уточните на месте.</p>
+<input id="dishSearch" type="search" aria-label="Блюдо или ингредиент" placeholder="Например, tantuni, суп или сыр" oninput="menuQ=this.value;listFood()">
+<div class="line"><select aria-label="Место" onchange="region=this.value;listFood()"><option value="">Весь маршрут</option><option value="local" ${region==='local'?'selected':''}>Только местные</option>${options('region',region)}</select><select aria-label="Категория" onchange="kind=this.value;listFood()"><option value="">Все категории</option>${options('cat',kind)}</select></div>
+<div class="line"><b id="howMany"></b><button class="green" onclick="menuQ=kind=region='';menuRender()">Сбросить</button><button class="green" id="trainDish" onclick="trainFood()">На слух</button></div><div id="foodList"></div></section>`
+$('#dishSearch').value=menuQ;listFood();scrollTo(0,0)
+}
+function listFood(){
+let q=menuNorm(menuQ),extra=dic.find(([w])=>menuNorm(w)===q)?.[1].split(' ')||[]
+menuPool=dishes.filter(d=>{
+let core=menuNorm([d.tr,d.ru,d.ingredients,d.cat,d.region].join(' '))
+return (!region||(region==='local'?d.region!=='Везде':d.region===region))&&(!kind||kind===d.cat)&&((q==='et'?d.cat==='Мясо'||/фарш|говядин|баранин|мясо|курица/.test(core):core.includes(q)||extra.some(e=>core.includes(menuNorm(e)))))
+})
+$('#howMany').textContent='В меню · '+menuPool.length
+$('#trainDish').hidden=menuPool.length<3
+$('#foodList').innerHTML=menuPool.map(d=>`<article><div class="line"><button onclick="openFood(${d.id})" class="dishName"><small>${d.region==='Везде'?d.cat:d.region+' · '+d.cat}</small><span lang="tr">${d.tr}</span></button><button class="audio" onclick="playText(dishes[${d.id}].tr)" aria-label="Слушать ${d.tr}">${icon(4)}</button></div><b>${d.ru}</b><p>${d.ingredients}</p></article>`).join('')||'<p>Совпадений нет. Попробуйте часть названия или сбросьте фильтры.</p>'
+}
+function openFood(id){
+const d=dishes[id];document.body.append($('#toast'))
+modal.innerHTML=`<div class="line"><b>Спросить о составе</b><button class="green" onclick="modal.close()">Закрыть</button></div>${d?`<h2>${d.tr}</h2><b>${d.ru}</b><p>${d.ingredients}</p>`:''}${foodAsk.map(([tr,ru],i)=>`<div class="qrow line"><button class="word" onclick="playText(foodAsk[${i}][0])"><span>${tr}<small>${ru}</small></span></button><button class="audio" aria-label="Слушать медленно" onclick="playText(foodAsk[${i}][0],true)">${icon(4)}</button></div>`).join('')}`
+modal.showModal();modal.append($('#toast'));modal.scrollTop=0
+}
+function trainFood(){
+round={food:true,pos:0,items:shuffle(menuPool).slice(0,5).map(x=>[x,...shuffle(menuPool.filter(y=>y!==x)).slice(0,2)]),errors:[]};fastNext()
+}
+
 let fast=0,round
 function playText(t,slow=false){speak(-1,slow,t)}
 function fastHome(i=fast){
@@ -487,6 +662,7 @@ fast=i;round=null;tab=0
 $('nav').innerHTML=['Практика','Темы','Разговорник'].map((s,j)=>`<button class="${j===0?'on':''}" onclick="${j?'view('+j+')':'fastHome()'}">${icon(j)}${s}</button>`).join('')
 main.innerHTML=`<div class="quick"><div class="line"><h1>Турецкий в дороге</h1><button class="green" onclick="view(0)">К уроку</button></div>
 <div class="quicktabs">${fastNames.map((s,k)=>`<button aria-pressed="${i===k}" onclick="fastHome(${k})">${s}</button>`).join('')}</div>
+${i===0?'<button class="dishEntry" onclick="menuRender()"><span>Что в меню?<small>110 блюд и напитков · состав и регионы</small></span>🍲</button>':''}
 <button class="primary" onclick="beginFast()">${icon(4)} На слух · 5 вопросов</button>
 ${i===2?`<h2>Сколько это?</h2><label for="num">Введите число от 0 до 9999</label><div class="line"><input type="text" inputmode="numeric" id="num" maxlength="4" value="250" oninput="numChange()"><button class="audio" aria-label="Послушать число" onclick="numChange(true)">${icon(4)}</button></div><p id="spelled" class="green">iki yüz elli</p>`:''}
 ${handy(i)}<h2>${['Что спросит официант','Что скажут на заправке','Числа под рукой','Короткие фразы','У кассы музея','На парковке'][i]}</h2>
@@ -516,19 +692,20 @@ let pool=lines[fast]
 round={pos:0,items:fast===2?numberQuestions():quickSamples(pool),errors:[]}
 fastNext()
 }
+function backFromRound(){if(round.food)menuRender();else fastHome()}
 function fastNext(){
 let q=round;scrollTo(0,0)
-if(q.pos===q.items.length){main.innerHTML=`<div class="quick"><h1>Верно · ${q.items.length-q.errors.length} из ${q.items.length}</h1>${q.errors.length?'<button class="primary" onclick="retryFast()">Повторить ошибки</button>':''}<button class="primary" onclick="beginFast()">Ещё пять</button><button class="green" onclick="fastHome()">К фразам</button></div>`;return}
+if(q.pos===q.items.length){main.innerHTML=`<div class="quick"><h1>Верно · ${q.items.length-q.errors.length} из ${q.items.length}</h1>${q.errors.length?'<button class="primary" onclick="retryFast()">Повторить ошибки</button>':''}<button class="primary" onclick="round.food?trainFood():beginFast()">Ещё раз</button><button class="green" onclick="backFromRound()">${round.food?'К меню':'К фразам'}</button></div>`;return}
 q.opts=shuffle(q.items[q.pos]);q.x=q.items[q.pos][0];q.chosen=null;q.reveal=false;drawFast();playText(q.x.tr)
 }
-function retryFast(){round={pos:0,items:round.errors,errors:[]};fastNext()}
+function retryFast(){round={food:round.food,pos:0,items:round.errors,errors:[]};fastNext()}
 function drawFast(){
 let {pos,items,x,opts,chosen,reveal}=round
-main.innerHTML=`<div class="quick"><div class="line"><button class="green" onclick="fastHome()">К фразам</button><small>${pos+1} из ${items.length}</small></div><h2>${fastNames[fast]}</h2>
+main.innerHTML=`<div class="quick"><div class="line"><button class="green" onclick="backFromRound()">${round.food?'К меню':'К фразам'}</button><small>${pos+1} из ${items.length}</small></div><h2>${round.food?'Что в меню?':fastNames[fast]}</h2>
 <div class="note"><div class="line"><button onclick="playText(round.x.tr)">${icon(4)} Повторить</button><button onclick="playText(round.x.tr,true)">Медленнее</button></div>
 ${chosen||reveal?`<h2 lang="tr">${x.tr}</h2>`:'<button class="green" onclick="round.reveal=true;drawFast()">Показать текст</button>'}</div>
 ${opts.map((a,j)=>`<button class="choice ${chosen?a===x?'good':a===chosen?'bad':'':''}" ${chosen?'disabled':''} onclick="fastPick(${j})">${chosen&&a===x?'✓ ':chosen===a?'× ':''}${a.ru}</button>`).join('')}
-${chosen?`<h2>${chosen===x?'Верно!':'Ответ · '+x.ru}</h2>${x.reply?replyBlock(x,lines[fast].indexOf(x)):''}<button class="primary" onclick="round.pos++;fastNext()">${pos+1===items.length?'Итоги':'Дальше'}</button>`:''}</div>`
+${chosen?`<h2>${chosen===x?'Верно!':'Ответ · '+x.ru}</h2>${round.food?'<div class="note"><b>'+x.ru+'</b><br>'+x.ingredients+'</div>':x.reply?replyBlock(x,lines[fast].indexOf(x)):''}<button class="primary" onclick="round.pos++;fastNext()">${pos+1===items.length?'Итоги':'Дальше'}</button>`:''}</div>`
 }
 function fastPick(j){if(round.chosen)return;round.chosen=round.opts[j];if(round.chosen!==round.x)round.errors.push(round.items[round.pos]);drawFast()}
 
@@ -536,6 +713,7 @@ start(state.lesson)
 fastHome()
 function openLink(){
 const id=location.hash.slice(1)
+if(id==='menu'){menuRender();history.replaceState(null,'',location.pathname+location.search);return}
 if(fastIDs.includes(id)){fastHome(fastIDs.indexOf(id));history.replaceState(null,'',location.pathname+location.search);return}
 if(Object.hasOwn(languages,id)){filter=0;search='';cueLang=id;view(2);history.replaceState(null,'',location.pathname+location.search);return}
 if(['food','car','read'].includes(id)){filter=['read','food','car'].indexOf(id);view(1);if(!filter)beginRead();history.replaceState(null,'',location.pathname+location.search)}
